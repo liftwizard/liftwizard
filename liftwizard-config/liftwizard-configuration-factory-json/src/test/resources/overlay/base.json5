@@ -1,0 +1,22 @@
+// Base configuration that overlays extend.
+{
+	server:
+	{
+		applicationConnectors: [{type: "http", port: 8080}],
+	},
+	logging:
+	{
+		level: "INFO",
+		loggers:
+		{
+			"com.gs.fw.common.mithra.sqllogs": "DEBUG",
+			"com.gs.fw.common.mithra.batch.sqllogs": "DEBUG",
+			"com.gs.fw.common.mithra.connectionmanager": "DEBUG",
+			"io.liftwizard": "DEBUG",
+		},
+		appenders: [
+			{type: "console", threshold: "ALL"},
+			{type: "file", currentLogFilename: "logs/application.log"},
+		],
+	},
+}

@@ -57,18 +57,23 @@ public class JsonConfigurationFactoryFactory<T>
 
 		strictObjectMapper.disable(DeserializationFeature.READ_DATE_TIMESTAMPS_AS_NANOSECONDS);
 
-		strictObjectMapper.enable(JsonReadFeature.ALLOW_JAVA_COMMENTS.mappedFeature());
-		strictObjectMapper.enable(JsonReadFeature.ALLOW_YAML_COMMENTS.mappedFeature());
-		strictObjectMapper.enable(JsonReadFeature.ALLOW_UNESCAPED_CONTROL_CHARS.mappedFeature());
-		strictObjectMapper.enable(JsonReadFeature.ALLOW_TRAILING_COMMA.mappedFeature());
-
-		strictObjectMapper.enable(JsonReadFeature.ALLOW_UNQUOTED_FIELD_NAMES.mappedFeature());
-		strictObjectMapper.enable(JsonReadFeature.ALLOW_SINGLE_QUOTES.mappedFeature());
-		strictObjectMapper.enable(JsonReadFeature.ALLOW_BACKSLASH_ESCAPING_ANY_CHARACTER.mappedFeature());
-		strictObjectMapper.enable(JsonReadFeature.ALLOW_NON_NUMERIC_NUMBERS.mappedFeature());
+		enableJson5ReadFeatures(strictObjectMapper);
 
 		strictObjectMapper.setDateFormat(new StdDateFormat());
 
 		return strictObjectMapper;
+	}
+
+	static void enableJson5ReadFeatures(ObjectMapper objectMapper)
+	{
+		objectMapper.enable(JsonReadFeature.ALLOW_JAVA_COMMENTS.mappedFeature());
+		objectMapper.enable(JsonReadFeature.ALLOW_YAML_COMMENTS.mappedFeature());
+		objectMapper.enable(JsonReadFeature.ALLOW_UNESCAPED_CONTROL_CHARS.mappedFeature());
+		objectMapper.enable(JsonReadFeature.ALLOW_TRAILING_COMMA.mappedFeature());
+
+		objectMapper.enable(JsonReadFeature.ALLOW_UNQUOTED_FIELD_NAMES.mappedFeature());
+		objectMapper.enable(JsonReadFeature.ALLOW_SINGLE_QUOTES.mappedFeature());
+		objectMapper.enable(JsonReadFeature.ALLOW_BACKSLASH_ESCAPING_ANY_CHARACTER.mappedFeature());
+		objectMapper.enable(JsonReadFeature.ALLOW_NON_NUMERIC_NUMBERS.mappedFeature());
 	}
 }
