@@ -34,3 +34,41 @@ After adding the bundle, you'll have to convert your configuration files to json
     <artifactId>liftwizard-configuration-factory-json</artifactId>
 </dependency>
 ```
+
+# Layering an overlay onto a base configuration
+
+Dropwizard has no way to include or merge configuration files. When two configuration files differ in only a few values, such as a handful of logger levels, `OverlayConfigurationSourceProvider` lets one file extend the other instead of copying it.
+
+```java
+@Override
+public void initialize(Bootstrap<HelloWorldConfiguration> bootstrap) {
+    bootstrap.setConfigurationFactoryFactory(new JsonConfigurationFactoryFactory<>());
+    bootstrap.setConfigurationSourceProvider(
+        new OverlayConfigurationSourceProvider(
+            bootstrap.getConfigurationSourceProvider(),
+            bootstrap.getObjectMapper()));
+    // ...
+}
+```
+
+An overlay names its base file in a top-level `extends` field and lists only the values it changes. The `extends` path may be absolute, or relative to the overlay file's directory.
+
+```json5
+{
+	extends: "config.json5",
+	logging:
+	{
+		loggers:
+		{
+			"com.gs.fw.common.mithra.sqllogs": "INFO",
+		},
+	},
+}
+```
+
+- The overlay is deep-merged onto the base. Arrays, scalars, and nulls in the overlay replace the base's value.
+- A base file may itself extend another file.
+
+Add `OverlayConfigurationSourceProvider` before bundles that wrap the configuration source provider, such as `EnvironmentConfigBundle`, so that environment variable substitution applies to the merged configuration.
+
+`OverlayConfigurationSourceProvider` lives in the `liftwizard-configuration-factory-json` module, with `JsonConfigurationFactoryFactory`.

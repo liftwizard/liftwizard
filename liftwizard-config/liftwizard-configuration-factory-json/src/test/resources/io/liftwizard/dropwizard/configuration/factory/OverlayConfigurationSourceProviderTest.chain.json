@@ -1,0 +1,28 @@
+{
+	"server":
+	{
+		"applicationConnectors": [
+			{
+				"type": "http",
+				"port": 8080
+			}
+		]
+	},
+	"logging":
+	{
+		"level": "WARN",
+		"loggers":
+		{
+			"com.gs.fw.common.mithra.sqllogs": "INFO",
+			"com.gs.fw.common.mithra.batch.sqllogs": "INFO",
+			"com.gs.fw.common.mithra.connectionmanager": "INFO",
+			"io.liftwizard": "DEBUG"
+		},
+		"appenders": [
+			{
+				"type": "console",
+				"threshold": "WARN"
+			}
+		]
+	}
+}

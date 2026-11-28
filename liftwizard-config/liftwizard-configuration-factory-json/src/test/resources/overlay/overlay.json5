@@ -1,0 +1,14 @@
+// Quiets the Reladomo SQL loggers and replaces the appenders.
+{
+	extends: "base.json5",
+	logging:
+	{
+		loggers:
+		{
+			"com.gs.fw.common.mithra.sqllogs": "INFO",
+			"com.gs.fw.common.mithra.batch.sqllogs": "INFO",
+			"com.gs.fw.common.mithra.connectionmanager": "INFO",
+		},
+		appenders: [{type: "console", threshold: "WARN"}],
+	},
+}

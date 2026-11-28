@@ -1,0 +1,8 @@
+// Extends an overlay in the parent directory, which itself extends base.json5.
+{
+	extends: "../overlay.json5",
+	logging:
+	{
+		level: "WARN",
+	},
+}
