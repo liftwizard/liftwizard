@@ -18,6 +18,9 @@ package io.liftwizard.dropwizard.configuration.liquibase.migration;
 
 import java.util.List;
 
+import javax.validation.Valid;
+import javax.validation.constraints.NotNull;
+
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.liftwizard.dropwizard.configuration.enabled.EnabledFactory;
 import org.eclipse.collections.api.factory.Lists;
@@ -26,7 +29,8 @@ import org.eclipse.collections.api.list.MutableList;
 public class LiquibaseMigrationFactory
 	extends EnabledFactory
 {
-	private MutableList<LiquibaseDataSourceMigrationFactory> dataSourceMigrations = Lists.mutable.empty();
+	private @Valid @NotNull MutableList<LiquibaseDataSourceMigrationFactory> dataSourceMigrations =
+		Lists.mutable.empty();
 
 	private boolean dropEntireSchemaOnStartupAndShutdown;
 
