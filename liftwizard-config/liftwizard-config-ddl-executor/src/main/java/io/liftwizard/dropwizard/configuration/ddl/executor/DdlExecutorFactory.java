@@ -85,6 +85,11 @@ public class DdlExecutorFactory
 	@JsonIgnore
 	public boolean isDdlLocationPatternValid()
 	{
+		if (this.ddlLocationPattern == null)
+		{
+			// @NotNull reports the missing value
+			return true;
+		}
 		try
 		{
 			Pattern.compile(this.ddlLocationPattern);
@@ -100,6 +105,11 @@ public class DdlExecutorFactory
 	@JsonIgnore
 	public boolean isIdxLocationPatternValid()
 	{
+		if (this.idxLocationPattern == null)
+		{
+			// @NotNull reports the missing value
+			return true;
+		}
 		try
 		{
 			Pattern.compile(this.idxLocationPattern);
@@ -115,6 +125,11 @@ public class DdlExecutorFactory
 	@JsonIgnore
 	public boolean isFkLocationPatternValid()
 	{
+		if (this.fkLocationPattern == null)
+		{
+			// @NotNull reports the missing value
+			return true;
+		}
 		try
 		{
 			Pattern.compile(this.fkLocationPattern);
