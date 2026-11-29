@@ -55,7 +55,6 @@
         <module>liftwizard-reladomo-test-extension</module>
         <module>liftwizard-reladomo-test-resource-writer</module>
         <module>liftwizard-reladomo-test-rule</module>
-        <module>liftwizard-reladomo-timestamp</module>
         <module>liftwizard-reladomo-utc-infinity-timestamp</module>
         <module>liftwizard-task-reladomo-clear-cache</module>
     </modules>

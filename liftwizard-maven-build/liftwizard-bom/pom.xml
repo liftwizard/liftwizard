@@ -698,12 +698,6 @@
 
             <dependency>
                 <groupId>io.liftwizard</groupId>
-                <artifactId>liftwizard-reladomo-timestamp</artifactId>
-                <version>2.1.55-SNAPSHOT</version>
-            </dependency>
-
-            <dependency>
-                <groupId>io.liftwizard</groupId>
                 <artifactId>liftwizard-reladomo-utc-infinity-timestamp</artifactId>
                 <version>2.1.55-SNAPSHOT</version>
             </dependency>
