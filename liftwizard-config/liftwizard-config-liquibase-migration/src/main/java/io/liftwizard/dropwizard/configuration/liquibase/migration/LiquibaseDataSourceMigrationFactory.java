@@ -27,7 +27,7 @@ public class LiquibaseDataSourceMigrationFactory
 	private @NotNull String dataSourceName;
 	private String catalogName;
 	private String schemaName;
-	private String migrationFileName = "migrations.xml";
+	private @NotNull String migrationFileName = "migrations.xml";
 	private @NotNull MigrationFileLocation migrationFileLocation = MigrationFileLocation.CLASSPATH;
 	private @NotNull List<String> contexts = List.of();
 
