@@ -28,7 +28,7 @@ import javax.validation.Payload;
 /**
  * The annotated {@link String} must be a time zone ID accepted by {@link java.time.ZoneId#of(String)}, either a region ID like {@code America/New_York} or an offset like {@code +05:00}. {@code null} is valid; combine with {@code @NotNull} to reject it.
  *
- * <p>When the value is invalid, the violation message names the bad value and suggests the closest valid IDs.
+ * <p>When the value is invalid, the violation message names the bad value and suggests the closest valid IDs, unless {@link #message()} is set to a custom message.
  */
 @Documented
 @Retention(RetentionPolicy.RUNTIME)
@@ -42,7 +42,7 @@ import javax.validation.Payload;
 @Constraint(validatedBy = ZoneIdNameValidator.class)
 public @interface ZoneIdName
 {
-	String message() default "is not a time zone ID";
+	String message() default ZoneIdNameValidator.DEFAULT_MESSAGE;
 
 	Class<?>[] groups() default {};
 
