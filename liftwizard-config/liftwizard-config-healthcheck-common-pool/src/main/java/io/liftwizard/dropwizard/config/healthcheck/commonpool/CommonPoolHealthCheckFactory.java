@@ -67,7 +67,7 @@ public class CommonPoolHealthCheckFactory
 	@JsonProperty
 	public void setThreadStates(List<State> threadStates)
 	{
-		this.threadStates = Collections.unmodifiableList(threadStates);
+		this.threadStates = threadStates == null ? null : Collections.unmodifiableList(threadStates);
 	}
 
 	@JsonProperty
@@ -79,7 +79,8 @@ public class CommonPoolHealthCheckFactory
 	@JsonProperty
 	public void setAlwaysAllowedPatterns(List<Pattern> alwaysAllowedPatterns)
 	{
-		this.alwaysAllowedPatterns = Collections.unmodifiableList(alwaysAllowedPatterns);
+		this.alwaysAllowedPatterns =
+			alwaysAllowedPatterns == null ? null : Collections.unmodifiableList(alwaysAllowedPatterns);
 	}
 
 	@JsonProperty
@@ -91,6 +92,6 @@ public class CommonPoolHealthCheckFactory
 	@JsonProperty
 	public void setBannedPatterns(List<Pattern> bannedPatterns)
 	{
-		this.bannedPatterns = Collections.unmodifiableList(bannedPatterns);
+		this.bannedPatterns = bannedPatterns == null ? null : Collections.unmodifiableList(bannedPatterns);
 	}
 }
