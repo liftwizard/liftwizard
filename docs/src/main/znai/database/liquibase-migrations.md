@@ -40,7 +40,7 @@ title: "HelloWorldConfiguration.java field",
 surroundedBy: "// include-liquibaseMigrationFactory",
 }
 
-Add the getter/setter required by the interface.
+Add the getter required by the interface, and a setter so Jackson can bind the configuration.
 
 :include-java: com/example/helloworld/HelloWorldConfiguration.java {
 title: "HelloWorldConfiguration.java methods",
