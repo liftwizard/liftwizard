@@ -35,6 +35,7 @@ import io.liftwizard.dropwizard.configuration.datasource.NamedDataSourceProvider
 import io.liftwizard.dropwizard.configuration.datasource.NamedDataSourcesFactory;
 import io.liftwizard.dropwizard.configuration.liquibase.migration.LiquibaseDataSourceMigrationFactory;
 import io.liftwizard.dropwizard.configuration.liquibase.migration.LiquibaseMigrationFactory;
+import io.liftwizard.dropwizard.configuration.liquibase.migration.MigrationFileLocation;
 import io.liftwizard.dropwizard.db.NamedDataSourceFactory;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.MutableList;
@@ -75,9 +76,21 @@ class LiftwizardLiquibaseMigrationBundleTest
 		assertThat(this.tableExists()).isTrue();
 
 		MutableList<Managed> managedObjects = this.getManagedObjects();
-		assertThat(managedObjects).hasSize(2);
-		assertThat(managedObjects.getFirst()).isSameAs(this.dataSource);
-		assertThat(managedObjects.get(1)).isInstanceOf(LiquibaseDropAllManaged.class);
+		assertThat(managedObjects)
+			.usingRecursiveComparison()
+			.withStrictTypeChecking()
+			.isEqualTo(
+				Lists.mutable.with(
+					this.dataSource,
+					new LiquibaseDropAllManaged(
+						this.dataSource,
+						null,
+						null,
+						MIGRATION_FILE,
+						MigrationFileLocation.CLASSPATH
+					)
+				)
+			);
 
 		// Dropwizard stops managed objects in reverse registration order.
 		for (int i = managedObjects.size() - 1; i >= 0; i--)
