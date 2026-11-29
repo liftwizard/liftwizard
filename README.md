@@ -22,6 +22,14 @@ The bundles can be loosely grouped into categories.
 - [Reladomo](https://github.com/goldmansachs/reladomo) ORM integration for Dropwizard
 - JUnit 4 and JUnit 5 test utilities
 
+## Development
+
+- `just verify` installs the pinned tools, runs `just test-problem-matchers`, and runs the full Maven build with tests, Checkstyle, and the auto-formatters. `just precommit` is a deprecated alias.
+- `just mise` installs the tool versions pinned in `.mise/config.toml`.
+- `just clean` runs `mvn clean`, deletes Maven release leftovers, and removes Liftwizard SNAPSHOT artifacts from `~/.m2`.
+- `just markdownlint` lints and fixes Markdown files.
+- `just test-problem-matchers` runs the Node tests in `.github/` that check the slf4j problem matcher and the workflows' Maven cache keys.
+
 ## Documentation
 
 See the full docs at <https://liftwizard.io/docs/>
