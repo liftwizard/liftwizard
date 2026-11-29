@@ -75,6 +75,7 @@
             <groupId>io.liftwizard</groupId>
             <artifactId>liftwizard-example-resources</artifactId>
             <version>${project.version}</version>
+            <scope>runtime</scope>
         </dependency>
 
         <dependency>
@@ -296,11 +297,13 @@
         <dependency>
             <groupId>io.dropwizard</groupId>
             <artifactId>dropwizard-views-freemarker</artifactId>
+            <scope>runtime</scope>
         </dependency>
 
         <dependency>
             <groupId>io.dropwizard</groupId>
             <artifactId>dropwizard-views-mustache</artifactId>
+            <scope>runtime</scope>
         </dependency>
 
         <dependency>
