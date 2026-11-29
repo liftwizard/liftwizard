@@ -57,6 +57,7 @@ public final class H2InMemoryConnectionManager
 		poolProperties.setPassword("");
 		poolProperties.setInitialSize(1);
 		poolProperties.setMaxActive(10);
+		poolProperties.setMaxIdle(10);
 		poolProperties.setMaxWait(500);
 		poolProperties.setTestOnBorrow(true);
 		poolProperties.setTestOnReturn(false);
