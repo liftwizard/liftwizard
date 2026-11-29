@@ -27,6 +27,7 @@ import java.util.regex.Pattern;
 import javax.ws.rs.container.ResourceInfo;
 import javax.ws.rs.core.SecurityContext;
 
+import io.liftwizard.junit.extension.log.marker.LogMarkerTestExtension;
 import io.liftwizard.servlet.logging.typesafe.StructuredArguments;
 import io.liftwizard.servlet.logging.typesafe.StructuredArgumentsPath;
 import org.glassfish.jersey.internal.MapPropertiesDelegate;
@@ -34,11 +35,15 @@ import org.glassfish.jersey.server.ContainerRequest;
 import org.glassfish.jersey.server.internal.routing.UriRoutingContext;
 import org.glassfish.jersey.uri.UriTemplate;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.RegisterExtension;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 class ServerLoggingRequestFilterTest
 {
+	@RegisterExtension
+	private final LogMarkerTestExtension logMarkerTestExtension = new LogMarkerTestExtension();
+
 	@Test
 	void reencodedAbsolutePathDoesNotThrow()
 		throws Exception

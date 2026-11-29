@@ -38,9 +38,11 @@ import com.gs.fw.common.mithra.databasetype.SybaseDatabaseType;
 import com.gs.fw.common.mithra.databasetype.SybaseIqDatabaseType;
 import com.gs.fw.common.mithra.databasetype.Udb82DatabaseType;
 import com.gs.fw.common.mithra.util.MithraTimestamp;
+import io.liftwizard.junit.extension.log.marker.LogMarkerTestExtension;
 import org.eclipse.collections.api.factory.Maps;
 import org.eclipse.collections.api.map.ImmutableMap;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.RegisterExtension;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -67,6 +69,9 @@ class UtcInfinityDatabaseTypeTest
 	 * Reladomo binds as-of infinity with {@link MithraTimestamp#DefaultTimeZone}, which writes the JVM-local wall clock.
 	 * The UTC infinity database types write the UTC wall clock instead.
 	 */
+	@RegisterExtension
+	private final LogMarkerTestExtension logMarkerTestExtension = new LogMarkerTestExtension();
+
 	@Test
 	void bindsInfinityAsUtcWallClock()
 	{

@@ -17,6 +17,7 @@
 package io.liftwizard.model.reladomo.operation.compiler;
 
 import com.gs.fw.common.mithra.finder.Operation;
+import io.liftwizard.junit.extension.log.marker.LogMarkerTestExtension;
 import io.liftwizard.model.reladomo.operation.compiler.model.ItemFinder;
 import io.liftwizard.model.reladomo.operation.compiler.model.OwnerFinder;
 import io.liftwizard.reladomo.test.extension.ReladomoInitializeExtension;
@@ -30,6 +31,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 class ReladomoOperationCompilerNotExistsTest
 {
+	@RegisterExtension
+	final LogMarkerTestExtension logMarkerTestExtension = new LogMarkerTestExtension();
+
 	@RegisterExtension
 	final ReladomoInitializeExtension initializeExtension = new ReladomoInitializeExtension(
 		"reladomo-runtime-configuration/TestReladomoRuntimeConfiguration.xml"

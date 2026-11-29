@@ -26,6 +26,7 @@ import java.util.Map;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.dropwizard.configuration.ConfigurationSourceProvider;
 import io.dropwizard.configuration.ResourceConfigurationSourceProvider;
+import io.liftwizard.junit.extension.log.marker.LogMarkerTestExtension;
 import io.liftwizard.junit.extension.match.json.JsonMatchExtension;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
@@ -35,6 +36,9 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class OverlayConfigurationSourceProviderTest
 {
+	@RegisterExtension
+	final LogMarkerTestExtension logMarkerTestExtension = new LogMarkerTestExtension();
+
 	@RegisterExtension
 	final JsonMatchExtension jsonMatchExtension = new JsonMatchExtension(this.getClass());
 

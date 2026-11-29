@@ -26,6 +26,7 @@ import java.util.Map;
 import java.util.Set;
 
 import com.gs.fw.common.mithra.finder.Operation;
+import io.liftwizard.junit.extension.log.marker.LogMarkerTestExtension;
 import io.liftwizard.reladomo.graphql.operation.model.ItemFinder;
 import io.liftwizard.reladomo.graphql.operation.model.TemporalItemFinder;
 import io.liftwizard.reladomo.test.extension.ReladomoInitializeExtension;
@@ -40,6 +41,9 @@ class GraphQLQueryToOperationConverterTemporalInTest
 	private static final Timestamp DATE_2 = Timestamp.valueOf(LocalDate.parse("2024-02-01").atStartOfDay());
 	private static final Timestamp TIMESTAMP_1 = Timestamp.from(Instant.parse("2024-01-01T12:00:00Z"));
 	private static final Timestamp TIMESTAMP_2 = Timestamp.from(Instant.parse("2024-02-01T12:00:00Z"));
+
+	@RegisterExtension
+	final LogMarkerTestExtension logMarkerTestExtension = new LogMarkerTestExtension();
 
 	@RegisterExtension
 	final ReladomoInitializeExtension initializeExtension = new ReladomoInitializeExtension(

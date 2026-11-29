@@ -26,10 +26,12 @@ import java.util.concurrent.atomic.AtomicReference;
 import javax.servlet.FilterChain;
 import javax.servlet.ServletException;
 
+import io.liftwizard.junit.extension.log.marker.LogMarkerTestExtension;
 import io.liftwizard.servlet.logging.feature.LoggingConfig;
 import io.liftwizard.servlet.logging.typesafe.StructuredArguments;
 import org.eclipse.collections.api.factory.Lists;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.RegisterExtension;
 import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockHttpServletResponse;
 
@@ -38,6 +40,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 class ServerLoggingFilterTest
 {
 	private static final Clock CLOCK = Clock.fixed(Instant.parse("2026-01-01T00:00:00Z"), ZoneOffset.UTC);
+
+	@RegisterExtension
+	private final LogMarkerTestExtension logMarkerTestExtension = new LogMarkerTestExtension();
 
 	@Test
 	void unflushedWriterOutputReachesClientAndLog()
