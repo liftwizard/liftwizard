@@ -36,6 +36,8 @@ import org.eclipse.collections.impl.tuple.primitive.PrimitiveTuples;
 public class ZoneIdNameValidator
 	implements ConstraintValidator<ZoneIdName, String>
 {
+	static final String DEFAULT_MESSAGE = "is not a time zone ID";
+
 	private static final int MAX_SUGGESTIONS = 3;
 	private static final int MAX_EDIT_DISTANCE = 2;
 
@@ -47,12 +49,24 @@ public class ZoneIdNameValidator
 		.toSortedList()
 		.toImmutable();
 
+	private boolean customMessage;
+
+	@Override
+	public void initialize(ZoneIdName constraintAnnotation)
+	{
+		this.customMessage = !DEFAULT_MESSAGE.equals(constraintAnnotation.message());
+	}
+
 	@Override
 	public boolean isValid(String value, ConstraintValidatorContext context)
 	{
 		if (value == null || isZoneId(value))
 		{
 			return true;
+		}
+		if (this.customMessage)
+		{
+			return false;
 		}
 
 		context.disableDefaultConstraintViolation();
