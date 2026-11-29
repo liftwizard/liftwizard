@@ -147,6 +147,7 @@ See [pull-request.yml](https://github.com/motlin/liftwizard/blob/main/.github/wo
 | **Code Refactoring**                  |                       |                                              |
 | `rewrite-maven-plugin`                | Code Refactoring      | Safe refactoring recipes                     |
 | `rewrite-maven-plugin-dryRun`         | Code Refactoring      | Verify refactors without applying            |
+| `rewrite-maven-plugin-experimental`   | Code Refactoring      | Aggressive refactors needing manual review   |
 | `rewrite-maven-plugin-one-off`        | Code Refactoring      | Potentially breaking refactors               |
 | **Dependency Management**             |                       |                                              |
 | `maven-dependency-plugin`             | Dependency Management | Analyze dependencies                         |
@@ -159,6 +160,7 @@ See [pull-request.yml](https://github.com/motlin/liftwizard/blob/main/.github/wo
 | `errorprone`                          | Static Analysis       | Basic error-prone checks                     |
 | `errorprone-patch`                    | Static Analysis       | Generate patches for error-prone fixes       |
 | `errorprone-strict`                   | Static Analysis       | Strict error-prone checks                    |
+| `errorprone-untested`                 | Static Analysis       | Untested error-prone checks as errors        |
 | `spotbugs-maven-plugin`               | Static Analysis       | FindBugs successor for bug detection         |
 | **Testing & Coverage**                |                       |                                              |
 | `jacoco-maven-plugin`                 | Testing & Coverage    | Code coverage with JaCoCo                    |

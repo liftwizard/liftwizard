@@ -16,7 +16,8 @@ public void initialize(Bootstrap<HelloWorldConfiguration> bootstrap)
     bootstrap.addBundle(new ObjectMapperBundle());
     bootstrap.addBundle(new ConfigLoggingBundle());
 
-    bootstrap.addBundle(new JerseyHttpLoggingBundle());
+    StructuredArgumentsMDCLogger structuredLogger = new StructuredArgumentsMDCLogger(bootstrap.getObjectMapper());
+    bootstrap.addBundle(new JerseyHttpLoggingBundle(structuredLogger));
 
     bootstrap.addBundle(new LiftwizardGraphQLBundle<>(
             builder ->

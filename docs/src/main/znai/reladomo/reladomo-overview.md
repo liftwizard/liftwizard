@@ -12,6 +12,6 @@ To replace Hibernate with Reladomo in `liftwizard-example`, we'll need to:
 - Change the rest resources to return DTOs
 - Create a Reladomo definition of the Person class
 - Create a Reladomo class list and runtime configuration
-- Replace `HibernateBundle` with `H2Bundle`, `NamedDataSourceBundle`, `ConnectionManagerBundle`, `ConnectionManagerHolderBundle`, and `ReladomoBundle`
+- Replace `HibernateBundle` with `H2Bundle`, `ConnectionManagerHolderBundle`, and `ReladomoBundle`
 - Replace the queries inside PersonDAO
 - Add temporal columns and a sequence table to the database migrations
