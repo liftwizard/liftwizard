@@ -27,7 +27,6 @@ import java.util.Date;
 import java.util.function.Function;
 
 import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
 
 import graphql.language.StringValue;
 import graphql.schema.Coercing;
@@ -39,16 +38,6 @@ public class InstantCoercing
 	implements Coercing<Instant, String>
 {
 	public static final InstantCoercing INSTANCE = new InstantCoercing();
-
-	@Nonnull
-	private static String typeName(@Nullable Object input)
-	{
-		if (input == null)
-		{
-			return "null";
-		}
-		return input.getClass().getSimpleName();
-	}
 
 	@Nonnull
 	@Override
@@ -107,7 +96,7 @@ public class InstantCoercing
 			return InstantCoercing.parseOffsetDateTime(inputString, exceptionMaker).toInstant();
 		}
 
-		throw exceptionMaker.apply(rejectionMessage.formatted(InstantCoercing.typeName(input)));
+		throw exceptionMaker.apply(rejectionMessage.formatted(CoercingInputs.typeName(input)));
 	}
 
 	@Override
@@ -115,7 +104,7 @@ public class InstantCoercing
 	{
 		if (!(input instanceof StringValue))
 		{
-			String error = "Expected AST type 'StringValue' but was '%s'.".formatted(InstantCoercing.typeName(input));
+			String error = "Expected AST type 'StringValue' but was '%s'.".formatted(CoercingInputs.typeName(input));
 			throw new CoercingParseLiteralException(error);
 		}
 		return InstantCoercing.parseOffsetDateTime(

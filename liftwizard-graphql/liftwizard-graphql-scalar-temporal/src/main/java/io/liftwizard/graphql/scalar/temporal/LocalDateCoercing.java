@@ -26,7 +26,6 @@ import java.util.Date;
 import java.util.function.Function;
 
 import javax.annotation.Nonnull;
-import javax.annotation.Nullable;
 
 import graphql.language.StringValue;
 import graphql.schema.Coercing;
@@ -38,16 +37,6 @@ public class LocalDateCoercing
 	implements Coercing<LocalDate, String>
 {
 	private static final DateTimeFormatter DATE_FORMATTER = DateTimeFormatter.ofPattern("yyyy-MM-dd");
-
-	@Nonnull
-	private static String typeName(@Nullable Object input)
-	{
-		if (input == null)
-		{
-			return "null";
-		}
-		return input.getClass().getSimpleName();
-	}
 
 	@Nonnull
 	@Override
@@ -90,7 +79,7 @@ public class LocalDateCoercing
 
 		String error =
 			"Expected a 'String', 'java.util.Date', or 'java.time.temporal.TemporalAccessor' but was '%s'.".formatted(
-				LocalDateCoercing.typeName(input)
+				CoercingInputs.typeName(input)
 			);
 		throw new CoercingSerializeException(error);
 	}
@@ -123,7 +112,7 @@ public class LocalDateCoercing
 		}
 
 		String error = "Expected a 'String' or 'java.time.temporal.TemporalAccessor' but was '%s'.".formatted(
-			LocalDateCoercing.typeName(input)
+			CoercingInputs.typeName(input)
 		);
 		throw new CoercingParseValueException(error);
 	}
@@ -133,7 +122,7 @@ public class LocalDateCoercing
 	{
 		if (!(input instanceof StringValue))
 		{
-			String message = "Expected AST type 'StringValue' but was '" + LocalDateCoercing.typeName(input) + "'.";
+			String message = "Expected AST type 'StringValue' but was '" + CoercingInputs.typeName(input) + "'.";
 			throw new CoercingParseLiteralException(message);
 		}
 		return this.parseLocalDate(((StringValue) input).getValue(), CoercingParseLiteralException::new);
