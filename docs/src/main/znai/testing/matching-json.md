@@ -10,7 +10,7 @@ this.jsonMatchExtension.assertFileContents(expectedJsonClassPathLocation, actual
 
 If the file does not exist, or the contents do not match, an assertion error is added to an [ErrorCollector](https://junit.org/junit4/javadoc/4.12/org/junit/rules/ErrorCollector.html). If the ErrorCollector contains any errors, the test fails at the end with all expected/actual pairs reported together.
 
-If `LIFTWIZARD_FILE_MATCH_RULE_RERECORD` is set to `true`, `assertJsonContents` will not emit any `AssertionErrors`.
+If `LIFTWIZARD_FILE_MATCH_RULE_RERECORD` is set to `true`, `assertFileContents` will not emit any `AssertionErrors`.
 
 ```tabs {default: "JUnit 5"}
 "JUnit 4": :include-markdown: snippets/JsonMatchRule.md

@@ -16,7 +16,7 @@ include: "$['absent', 'dataSources']",
 highlightValue: ["root.dataSources[0].name", "root.dataSources[1].name", "root.dataSources[2].name", "root.dataSources[3].name"],
 }
 
-To use named data sources, start by changing the Configuration class to implement `NamedDataSourceFactoryProvider`.
+To use named data sources, start by changing the Configuration class to implement `NamedDataSourceProvider`.
 
 ```java {title: "HelloWorldConfiguration.java"}
 public class HelloWorldConfiguration

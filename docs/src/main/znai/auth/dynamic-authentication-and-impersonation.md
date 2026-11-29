@@ -77,7 +77,7 @@ Since the header is sent on each request, we can write tests involving multiple 
 
 ## Production configuration
 
-The production authentication filter dependencies and configuration will depend on the method of authentication used in production. For example, the configuration to use Firebase for auth would look like this.
+The production authentication filter dependencies and configuration will depend on the method of authentication used in production. For example, the configuration to use Firebase for auth would look like this. The Firebase service account configuration is read from the `FIREBASE_CONFIG` environment variable.
 
 ```json5
 {
@@ -85,7 +85,6 @@ The production authentication filter dependencies and configuration will depend 
 		{
 			type: "firebase",
 			databaseUrl: "https://example.firebaseio.com",
-			firebaseConfig: "${FIREBASE_CONFIG}",
 		},
 	],
 }
