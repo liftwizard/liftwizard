@@ -37,13 +37,16 @@ import io.liftwizard.dropwizard.configuration.liquibase.migration.LiquibaseDataS
 import io.liftwizard.dropwizard.configuration.liquibase.migration.LiquibaseMigrationFactory;
 import io.liftwizard.dropwizard.configuration.liquibase.migration.MigrationFileLocation;
 import io.liftwizard.dropwizard.db.NamedDataSourceFactory;
+import io.liftwizard.junit.extension.log.marker.LogMarkerTestExtension;
 import org.eclipse.collections.api.factory.Lists;
 import org.eclipse.collections.api.list.MutableList;
 import org.h2.jdbcx.JdbcDataSource;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+@ExtendWith(LogMarkerTestExtension.class)
 class LiftwizardLiquibaseMigrationBundleTest
 {
 	private static final String DATA_SOURCE_NAME = "h2-test";
