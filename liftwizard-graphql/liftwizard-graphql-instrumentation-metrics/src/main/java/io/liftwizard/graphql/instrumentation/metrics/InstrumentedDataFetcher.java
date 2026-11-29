@@ -25,14 +25,11 @@ import java.util.Collection;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.concurrent.CompletionStage;
-import java.util.concurrent.TimeUnit;
 
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-import com.codahale.metrics.Meter;
 import com.codahale.metrics.MetricRegistry;
-import com.codahale.metrics.Timer;
 import com.codahale.metrics.Timer.Context;
 import com.codahale.metrics.annotation.ExceptionMetered;
 import com.codahale.metrics.annotation.Metered;
@@ -40,13 +37,12 @@ import com.codahale.metrics.annotation.Timed;
 import graphql.schema.DataFetcher;
 import graphql.schema.DataFetchingEnvironment;
 import io.liftwizard.graphql.data.fetcher.async.LiftwizardAsyncDataFetcher;
+import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.api.list.ImmutableList;
 
 public class InstrumentedDataFetcher<T>
 	implements DataFetcher<T>
 {
-	@Nonnull
-	private final MetricRegistry metricRegistry;
-
 	@Nonnull
 	private final Clock clock;
 
@@ -54,49 +50,7 @@ public class InstrumentedDataFetcher<T>
 	private final DataFetcher<T> dataFetcher;
 
 	@Nonnull
-	private final String typeName;
-
-	@Nonnull
-	private final String fieldName;
-
-	@Nonnull
-	private final String path;
-
-	@Nullable
-	private final Timed timedAnnotation;
-
-	@Nullable
-	private final Metered meteredAnnotation;
-
-	@Nullable
-	private final ExceptionMetered exceptionMeteredAnnotation;
-
-	@Nonnull
-	private final Optional<Timer> timerFetcherSync;
-
-	@Nonnull
-	private final Optional<Timer> timerFieldSync;
-
-	@Nonnull
-	private final Optional<Timer> timerPathSync;
-
-	@Nonnull
-	private final Optional<Meter> meterFetcher;
-
-	@Nonnull
-	private final Optional<Meter> meterField;
-
-	@Nonnull
-	private final Optional<Meter> meterPath;
-
-	@Nonnull
-	private final Optional<Meter> exceptionMeterFetcher;
-
-	@Nonnull
-	private final Optional<Meter> exceptionMeterField;
-
-	@Nonnull
-	private final Optional<Meter> exceptionMeterPath;
+	private final ImmutableList<MetricScope> metricScopes;
 
 	public InstrumentedDataFetcher(
 		@Nonnull MetricRegistry metricRegistry,
@@ -107,34 +61,43 @@ public class InstrumentedDataFetcher<T>
 		@Nonnull String path
 	)
 	{
-		this.metricRegistry = Objects.requireNonNull(metricRegistry);
+		Objects.requireNonNull(metricRegistry);
 		this.clock = Objects.requireNonNull(clock);
 		this.dataFetcher = Objects.requireNonNull(dataFetcher);
-		this.typeName = Objects.requireNonNull(typeName);
-		this.fieldName = Objects.requireNonNull(fieldName);
-		this.path = Objects.requireNonNull(path);
+		Objects.requireNonNull(typeName);
+		Objects.requireNonNull(fieldName);
+		Objects.requireNonNull(path);
 
-		this.timedAnnotation = this.getAnnotation(Timed.class);
-		this.meteredAnnotation = this.getAnnotation(Metered.class);
-		this.exceptionMeteredAnnotation = this.getAnnotation(ExceptionMetered.class);
+		DataFetcher<?> annotatedDataFetcher = LiftwizardAsyncDataFetcher.unwrap(dataFetcher);
+		Timed timedAnnotation = InstrumentedDataFetcher.getAnnotation(annotatedDataFetcher, Timed.class);
+		Metered meteredAnnotation = InstrumentedDataFetcher.getAnnotation(annotatedDataFetcher, Metered.class);
+		ExceptionMetered exceptionMeteredAnnotation = InstrumentedDataFetcher.getAnnotation(
+			annotatedDataFetcher,
+			ExceptionMetered.class
+		);
+		boolean timed = timedAnnotation != null;
+		boolean metered = meteredAnnotation != null;
+		boolean exceptionMetered = exceptionMeteredAnnotation != null;
 
-		this.timerFetcherSync = this.getTimer("sync");
-		this.timerFieldSync = this.getFieldTimer("sync");
-		this.timerPathSync = this.getPathTimer("sync");
+		String fieldMetricName = MetricRegistry.name("liftwizard", "graphql", "field", typeName, fieldName);
+		String pathMetricName = MetricRegistry.name("liftwizard", "graphql", "path", path);
 
-		this.meterFetcher = this.getMeter();
-		this.meterField = this.getFieldMeter();
-		this.meterPath = this.getPathMeter();
-
-		this.exceptionMeterFetcher = this.getExceptionsMeter();
-		this.exceptionMeterField = this.getFieldExceptionsMeter();
-		this.exceptionMeterPath = this.getPathExceptionsMeter();
+		this.metricScopes = Lists.immutable.with(
+			MetricScope.forDataFetcher(
+				metricRegistry,
+				annotatedDataFetcher.getClass(),
+				timedAnnotation,
+				meteredAnnotation,
+				exceptionMeteredAnnotation
+			),
+			MetricScope.named(metricRegistry, fieldMetricName, timed, metered, exceptionMetered),
+			MetricScope.named(metricRegistry, pathMetricName, timed, metered, exceptionMetered)
+		);
 	}
 
 	@Nullable
-	private <A extends Annotation> A getAnnotation(Class<A> annotationClass)
+	private static <A extends Annotation> A getAnnotation(DataFetcher<?> annotatedDataFetcher, Class<A> annotationClass)
 	{
-		DataFetcher<?> annotatedDataFetcher = LiftwizardAsyncDataFetcher.unwrap(this.dataFetcher);
 		try
 		{
 			Method getMethod = annotatedDataFetcher.getClass().getMethod("get", DataFetchingEnvironment.class);
@@ -152,158 +115,15 @@ public class InstrumentedDataFetcher<T>
 		return annotatedDataFetcher.getClass().getAnnotation(annotationClass);
 	}
 
-	@Nonnull
-	private Optional<Timer> getTimer(String suffix)
-	{
-		if (this.timedAnnotation == null)
-		{
-			return Optional.empty();
-		}
-
-		String name = InstrumentedDataFetcher.chooseName(
-			this.timedAnnotation.name(),
-			this.timedAnnotation.absolute(),
-			LiftwizardAsyncDataFetcher.unwrap(this.dataFetcher).getClass(),
-			suffix
-		);
-
-		return Optional.of(this.metricRegistry.timer(name));
-	}
-
-	@Nonnull
-	private Optional<Timer> getFieldTimer(String suffix)
-	{
-		if (this.timedAnnotation == null)
-		{
-			return Optional.empty();
-		}
-
-		String name = MetricRegistry.name("liftwizard", "graphql", "field", this.typeName, this.fieldName, suffix);
-		Timer timer = this.metricRegistry.timer(name);
-		return Optional.of(timer);
-	}
-
-	@Nonnull
-	private Optional<Timer> getPathTimer(String suffix)
-	{
-		if (this.timedAnnotation == null)
-		{
-			return Optional.empty();
-		}
-
-		String name = MetricRegistry.name("liftwizard", "graphql", "path", this.path, suffix);
-		Timer timer = this.metricRegistry.timer(name);
-		return Optional.of(timer);
-	}
-
-	@Nonnull
-	private Optional<Meter> getMeter()
-	{
-		if (this.meteredAnnotation == null)
-		{
-			return Optional.empty();
-		}
-
-		String name = InstrumentedDataFetcher.chooseName(
-			this.meteredAnnotation.name(),
-			this.meteredAnnotation.absolute(),
-			LiftwizardAsyncDataFetcher.unwrap(this.dataFetcher).getClass()
-		);
-
-		return Optional.of(this.metricRegistry.meter(name));
-	}
-
-	@Nonnull
-	private Optional<Meter> getFieldMeter()
-	{
-		if (this.meteredAnnotation == null)
-		{
-			return Optional.empty();
-		}
-
-		String name = MetricRegistry.name("liftwizard", "graphql", "field", this.typeName, this.fieldName);
-		Meter meter = this.metricRegistry.meter(name);
-		return Optional.of(meter);
-	}
-
-	@Nonnull
-	private Optional<Meter> getPathMeter()
-	{
-		if (this.meteredAnnotation == null)
-		{
-			return Optional.empty();
-		}
-
-		String name = MetricRegistry.name("liftwizard", "graphql", "path", this.path);
-		Meter meter = this.metricRegistry.meter(name);
-		return Optional.of(meter);
-	}
-
-	@Nonnull
-	private Optional<Meter> getExceptionsMeter()
-	{
-		if (this.exceptionMeteredAnnotation == null)
-		{
-			return Optional.empty();
-		}
-
-		String name = InstrumentedDataFetcher.chooseName(
-			this.exceptionMeteredAnnotation.name(),
-			this.exceptionMeteredAnnotation.absolute(),
-			LiftwizardAsyncDataFetcher.unwrap(this.dataFetcher).getClass(),
-			ExceptionMetered.DEFAULT_NAME_SUFFIX
-		);
-
-		return Optional.of(this.metricRegistry.meter(name));
-	}
-
-	@Nonnull
-	private Optional<Meter> getFieldExceptionsMeter()
-	{
-		if (this.exceptionMeteredAnnotation == null)
-		{
-			return Optional.empty();
-		}
-
-		String name = MetricRegistry.name(
-			"liftwizard",
-			"graphql",
-			"field",
-			this.typeName,
-			this.fieldName,
-			ExceptionMetered.DEFAULT_NAME_SUFFIX
-		);
-		Meter meter = this.metricRegistry.meter(name);
-		return Optional.of(meter);
-	}
-
-	@Nonnull
-	private Optional<Meter> getPathExceptionsMeter()
-	{
-		if (this.exceptionMeteredAnnotation == null)
-		{
-			return Optional.empty();
-		}
-
-		String name = MetricRegistry.name(
-			"liftwizard",
-			"graphql",
-			"path",
-			this.path,
-			ExceptionMetered.DEFAULT_NAME_SUFFIX
-		);
-		Meter meter = this.metricRegistry.meter(name);
-		return Optional.of(meter);
-	}
-
 	@Override
 	public T get(DataFetchingEnvironment environment)
 		throws Exception
 	{
 		Instant startTime = this.clock.instant();
-		Optional<Context> fetcherSyncClock = this.timerFetcherSync.map(Timer::time);
-		Optional<Context> fieldSyncClock = this.timerFieldSync.map(Timer::time);
-		Optional<Context> pathSyncClock = this.timerPathSync.map(Timer::time);
+		ImmutableList<Context> syncClocks = this.metricScopes
+			.collect(MetricScope::startSync)
+			.select(Optional::isPresent)
+			.collect(Optional::orElseThrow);
 
 		try
 		{
@@ -313,75 +133,43 @@ public class InstrumentedDataFetcher<T>
 				// If a fetcher never returns CompletionStage, we'll never record async timings
 				completionStage.whenComplete((success, throwable) ->
 				{
-					Optional<Timer> timerFetcherAsync = this.getTimer("async");
-					Optional<Timer> timerFieldAsync = this.getFieldTimer("async");
-					Optional<Timer> timerPathAsync = this.getPathTimer("async");
-
-					if (this.timedAnnotation != null)
-					{
-						Instant stopTime = this.clock.instant();
-						Duration duration = Duration.between(startTime, stopTime);
-						timerFetcherAsync.orElseThrow().update(duration.toNanos(), TimeUnit.NANOSECONDS);
-						timerFieldAsync.orElseThrow().update(duration.toNanos(), TimeUnit.NANOSECONDS);
-						timerPathAsync.orElseThrow().update(duration.toNanos(), TimeUnit.NANOSECONDS);
-					}
+					Duration duration = Duration.between(startTime, this.clock.instant());
+					this.metricScopes.forEachWith(MetricScope::recordAsync, duration);
 
 					if (throwable != null)
 					{
-						this.exceptionMeterFetcher.ifPresent(Meter::mark);
-						this.exceptionMeterField.ifPresent(Meter::mark);
-						this.exceptionMeterPath.ifPresent(Meter::mark);
+						this.markException();
 					}
 
-					int size = success instanceof Collection collection ? collection.size() : 1;
-					this.meterFetcher.ifPresent((meter) -> meter.mark(size));
-					this.meterField.ifPresent((meter) -> meter.mark(size));
-					this.meterPath.ifPresent((meter) -> meter.mark(size));
+					this.markResults(success);
 				});
 			}
 			else
 			{
-				int size = result instanceof Collection collection ? collection.size() : 1;
-				this.meterFetcher.ifPresent((meter) -> meter.mark(size));
-				this.meterField.ifPresent((meter) -> meter.mark(size));
-				this.meterPath.ifPresent((meter) -> meter.mark(size));
+				this.markResults(result);
 			}
 
 			return result;
 		}
 		catch (Exception e)
 		{
-			this.exceptionMeterFetcher.ifPresent(Meter::mark);
-			this.exceptionMeterField.ifPresent(Meter::mark);
-			this.exceptionMeterPath.ifPresent(Meter::mark);
+			this.markException();
 			throw e;
 		}
 		finally
 		{
-			fetcherSyncClock.ifPresent(Context::stop);
-			fieldSyncClock.ifPresent(Context::stop);
-			pathSyncClock.ifPresent(Context::stop);
+			syncClocks.forEach(Context::stop);
 		}
 	}
 
-	private static String chooseName(String explicitName, boolean absolute, Class<?> aClass, String... suffixes)
+	private void markResults(Object result)
 	{
-		String metricName = InstrumentedDataFetcher.getMetricName(explicitName, absolute, aClass);
-		return MetricRegistry.name(metricName, suffixes);
+		int size = result instanceof Collection<?> collection ? collection.size() : 1;
+		this.metricScopes.forEachWith(MetricScope::markResults, size);
 	}
 
-	private static String getMetricName(String explicitName, boolean absolute, Class<?> aClass)
+	private void markException()
 	{
-		if (explicitName == null || explicitName.isEmpty())
-		{
-			return MetricRegistry.name(aClass, "get");
-		}
-
-		if (absolute)
-		{
-			return explicitName;
-		}
-
-		return MetricRegistry.name(aClass, explicitName);
+		this.metricScopes.forEach(MetricScope::markException);
 	}
 }
