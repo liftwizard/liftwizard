@@ -131,17 +131,10 @@ public class InstrumentedDataFetcher<T>
 		this.exceptionMeterPath = this.getPathExceptionsMeter();
 	}
 
-	private DataFetcher<?> getAnnotatedDataFetcher()
-	{
-		return this.dataFetcher instanceof LiftwizardAsyncDataFetcher asyncDataFetcher ?
-			asyncDataFetcher.getWrappedDataFetcher() :
-			this.dataFetcher;
-	}
-
 	@Nullable
 	private <A extends Annotation> A getAnnotation(Class<A> annotationClass)
 	{
-		DataFetcher<?> annotatedDataFetcher = this.getAnnotatedDataFetcher();
+		DataFetcher<?> annotatedDataFetcher = LiftwizardAsyncDataFetcher.unwrap(this.dataFetcher);
 		try
 		{
 			Method getMethod = annotatedDataFetcher.getClass().getMethod("get", DataFetchingEnvironment.class);
@@ -170,7 +163,7 @@ public class InstrumentedDataFetcher<T>
 		String name = InstrumentedDataFetcher.chooseName(
 			this.timedAnnotation.name(),
 			this.timedAnnotation.absolute(),
-			this.getAnnotatedDataFetcher().getClass(),
+			LiftwizardAsyncDataFetcher.unwrap(this.dataFetcher).getClass(),
 			suffix
 		);
 
@@ -214,7 +207,7 @@ public class InstrumentedDataFetcher<T>
 		String name = InstrumentedDataFetcher.chooseName(
 			this.meteredAnnotation.name(),
 			this.meteredAnnotation.absolute(),
-			this.getAnnotatedDataFetcher().getClass()
+			LiftwizardAsyncDataFetcher.unwrap(this.dataFetcher).getClass()
 		);
 
 		return Optional.of(this.metricRegistry.meter(name));
@@ -257,7 +250,7 @@ public class InstrumentedDataFetcher<T>
 		String name = InstrumentedDataFetcher.chooseName(
 			this.exceptionMeteredAnnotation.name(),
 			this.exceptionMeteredAnnotation.absolute(),
-			this.getAnnotatedDataFetcher().getClass(),
+			LiftwizardAsyncDataFetcher.unwrap(this.dataFetcher).getClass(),
 			ExceptionMetered.DEFAULT_NAME_SUFFIX
 		);
 

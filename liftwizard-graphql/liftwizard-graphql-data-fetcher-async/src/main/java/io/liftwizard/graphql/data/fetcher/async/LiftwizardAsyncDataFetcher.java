@@ -50,6 +50,16 @@ public class LiftwizardAsyncDataFetcher<T>
 		return new LiftwizardAsyncDataFetcher<>(wrappedDataFetcher, executor);
 	}
 
+	/**
+	 * Returns the {@link DataFetcher} that does the work: the wrapped one if {@code dataFetcher} is a LiftwizardAsyncDataFetcher, otherwise {@code dataFetcher} itself.
+	 */
+	public static DataFetcher<?> unwrap(DataFetcher<?> dataFetcher)
+	{
+		return dataFetcher instanceof LiftwizardAsyncDataFetcher<?> asyncDataFetcher ?
+			asyncDataFetcher.getWrappedDataFetcher() :
+			dataFetcher;
+	}
+
 	public DataFetcher<T> getWrappedDataFetcher()
 	{
 		return this.wrappedDataFetcher;
