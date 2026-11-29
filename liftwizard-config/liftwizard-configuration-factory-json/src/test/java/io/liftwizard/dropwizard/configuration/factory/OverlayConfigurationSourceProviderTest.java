@@ -16,9 +16,12 @@
 
 package io.liftwizard.dropwizard.configuration.factory;
 
+import java.io.ByteArrayInputStream;
+import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
+import java.util.Map;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.dropwizard.configuration.ConfigurationSourceProvider;
@@ -55,6 +58,32 @@ class OverlayConfigurationSourceProviderTest
 		);
 		assertThat(this.read(this.provider, "overlay/base.json5")).isEqualTo(
 			this.read(this.resources, "overlay/base.json5")
+		);
+	}
+
+	@Test
+	void urlOverlaysResolveTheirBasesAgainstTheUrl()
+		throws IOException
+	{
+		Map<String, String> filesByUrl = Map.of(
+			"https://example.com/config/overlay.json",
+			"{\"extends\": \"../shared/base.json\", \"overridden\": \"overlay\"}",
+			"https://example.com/shared/base.json",
+			"{\"inherited\": \"base\", \"overridden\": \"base\"}"
+		);
+		ConfigurationSourceProvider urls = (path) ->
+		{
+			String contents = filesByUrl.get(path);
+			if (contents == null)
+			{
+				throw new FileNotFoundException(path);
+			}
+			return new ByteArrayInputStream(contents.getBytes(StandardCharsets.UTF_8));
+		};
+		var urlProvider = new OverlayConfigurationSourceProvider(urls, new ObjectMapper());
+
+		assertThat(this.read(urlProvider, "https://example.com/config/overlay.json")).isEqualTo(
+			"{\"inherited\":\"base\",\"overridden\":\"overlay\"}"
 		);
 	}
 
