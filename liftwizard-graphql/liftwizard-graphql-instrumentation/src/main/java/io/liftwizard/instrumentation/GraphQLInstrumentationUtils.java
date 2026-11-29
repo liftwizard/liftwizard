@@ -71,6 +71,14 @@ public final class GraphQLInstrumentationUtils
 		}
 	}
 
+	/**
+	 * Returns the name of the type that declares the field being fetched in {@code executionStepInfo}.
+	 */
+	public static String getParentTypeName(ExecutionStepInfo executionStepInfo)
+	{
+		return getTypeName(executionStepInfo.getParent().getType());
+	}
+
 	public static String getTypeName(GraphQLType type)
 	{
 		if (type instanceof GraphQLNamedSchemaElement namedSchemaElement)

@@ -33,7 +33,6 @@ import graphql.execution.instrumentation.parameters.InstrumentationFieldFetchPar
 import graphql.execution.instrumentation.parameters.InstrumentationValidationParameters;
 import graphql.language.Document;
 import graphql.schema.DataFetcher;
-import graphql.schema.GraphQLType;
 import graphql.validation.ValidationError;
 import io.liftwizard.instrumentation.GraphQLInstrumentationUtils;
 
@@ -132,8 +131,7 @@ public class LiftwizardGraphQLMetricsInstrumentation
 		}
 
 		String fieldName = parameters.getField().getName();
-		GraphQLType type = parameters.getExecutionStepInfo().getParent().getType();
-		String typeName = GraphQLInstrumentationUtils.getTypeName(type);
+		String typeName = GraphQLInstrumentationUtils.getParentTypeName(parameters.getExecutionStepInfo());
 		String path = GraphQLInstrumentationUtils.getPathWithoutIndex(parameters.getExecutionStepInfo());
 
 		return new InstrumentedDataFetcher<>(this.metricRegistry, this.clock, dataFetcher, fieldName, typeName, path);
