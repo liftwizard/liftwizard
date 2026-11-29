@@ -22,13 +22,18 @@ import java.util.stream.Collectors;
 import javax.validation.Validator;
 
 import io.dropwizard.validation.BaseValidator;
+import io.liftwizard.junit.extension.log.marker.LogMarkerTestExtension;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.RegisterExtension;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 class ZoneIdNameValidatorTest
 {
 	private final Validator validator = BaseValidator.newValidator();
+
+	@RegisterExtension
+	private final LogMarkerTestExtension logMarkerTestExtension = new LogMarkerTestExtension();
 
 	@Test
 	void validTimeZonesHaveNoViolations()
