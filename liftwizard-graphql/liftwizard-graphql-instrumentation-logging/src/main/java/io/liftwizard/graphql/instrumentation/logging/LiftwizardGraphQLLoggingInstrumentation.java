@@ -48,8 +48,7 @@ public class LiftwizardGraphQLLoggingInstrumentation
 		var executionId = parameters.getExecutionContext().getExecutionId().toString();
 		var stepInfo = parameters.getExecutionStepInfo();
 		String path = GraphQLInstrumentationUtils.getPathWithIndex(stepInfo);
-		GraphQLType parentType = stepInfo.getParent().getType();
-		String parentTypeName = GraphQLInstrumentationUtils.getTypeName(parentType);
+		String parentTypeName = GraphQLInstrumentationUtils.getParentTypeName(stepInfo);
 		String fieldName = parameters.getField().getName();
 		GraphQLType fieldType = parameters.getField().getType();
 		String fieldTypeName = GraphQLInstrumentationUtils.getTypeName(fieldType);
