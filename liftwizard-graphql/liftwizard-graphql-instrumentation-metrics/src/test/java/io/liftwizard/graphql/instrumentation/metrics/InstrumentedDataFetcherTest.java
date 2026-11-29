@@ -29,6 +29,8 @@ import com.codahale.metrics.annotation.Metered;
 import com.codahale.metrics.annotation.Timed;
 import graphql.schema.DataFetcher;
 import graphql.schema.DataFetchingEnvironment;
+import graphql.schema.DataFetchingEnvironmentImpl;
+import io.liftwizard.graphql.data.fetcher.async.LiftwizardAsyncDataFetcher;
 import org.eclipse.collections.api.factory.SortedMaps;
 import org.junit.jupiter.api.Test;
 
@@ -126,6 +128,64 @@ class InstrumentedDataFetcherTest
 				2L,
 				"liftwizard.graphql.path.items.exceptions",
 				1L
+			)
+		);
+	}
+
+	@Test
+	void liftwizardAsyncDataFetcherNamesMetricsAfterWrappedDataFetcher()
+		throws Exception
+	{
+		var metricRegistry = new MetricRegistry();
+		var clock = Clock.fixed(Instant.parse("2000-01-01T00:00:00Z"), ZoneOffset.UTC);
+		var asyncDataFetcher = LiftwizardAsyncDataFetcher.async(new SyncDataFetcher(), Runnable::run);
+		var instrumentedDataFetcher = new InstrumentedDataFetcher<>(
+			metricRegistry,
+			clock,
+			asyncDataFetcher,
+			"items",
+			"Query",
+			"items"
+		);
+
+		DataFetchingEnvironment environment = DataFetchingEnvironmentImpl.newDataFetchingEnvironment().build();
+		assertThat(instrumentedDataFetcher.get(environment)).isCompletedWithValue(List.of("first", "second"));
+
+		String fetcherName = SyncDataFetcher.class.getName() + ".get";
+		Map<String, Long> timerCounts = SortedMaps.mutable.empty();
+		metricRegistry.getTimers().forEach((name, timer) -> timerCounts.put(name, timer.getCount()));
+		assertThat(timerCounts).containsExactlyInAnyOrderEntriesOf(
+			Map.of(
+				fetcherName + ".sync",
+				1L,
+				fetcherName + ".async",
+				1L,
+				"liftwizard.graphql.field.Query.items.sync",
+				1L,
+				"liftwizard.graphql.field.Query.items.async",
+				1L,
+				"liftwizard.graphql.path.items.sync",
+				1L,
+				"liftwizard.graphql.path.items.async",
+				1L
+			)
+		);
+		Map<String, Long> meterCounts = SortedMaps.mutable.empty();
+		metricRegistry.getMeters().forEach((name, meter) -> meterCounts.put(name, meter.getCount()));
+		assertThat(meterCounts).containsExactlyInAnyOrderEntriesOf(
+			Map.of(
+				fetcherName,
+				2L,
+				fetcherName + ".exceptions",
+				0L,
+				"liftwizard.graphql.field.Query.items",
+				2L,
+				"liftwizard.graphql.field.Query.items.exceptions",
+				0L,
+				"liftwizard.graphql.path.items",
+				2L,
+				"liftwizard.graphql.path.items.exceptions",
+				0L
 			)
 		);
 	}
