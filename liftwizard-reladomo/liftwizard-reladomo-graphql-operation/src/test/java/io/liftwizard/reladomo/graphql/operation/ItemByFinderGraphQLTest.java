@@ -31,6 +31,7 @@ import graphql.schema.idl.SchemaGenerator;
 import graphql.schema.idl.SchemaParser;
 import graphql.schema.idl.TypeDefinitionRegistry;
 import io.liftwizard.graphql.scalar.ScalarRuntimeWiringBuilder;
+import io.liftwizard.junit.extension.log.marker.LogMarkerTestExtension;
 import io.liftwizard.junit.extension.match.FileSlurper;
 import io.liftwizard.junit.extension.match.json.JsonMatchExtension;
 import io.liftwizard.reladomo.graphql.operation.model.Item;
@@ -52,6 +53,9 @@ import org.junit.jupiter.api.extension.RegisterExtension;
 class ItemByFinderGraphQLTest
 {
 	private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper();
+
+	@RegisterExtension
+	final LogMarkerTestExtension logMarkerTestExtension = new LogMarkerTestExtension();
 
 	@RegisterExtension
 	@Order(1)

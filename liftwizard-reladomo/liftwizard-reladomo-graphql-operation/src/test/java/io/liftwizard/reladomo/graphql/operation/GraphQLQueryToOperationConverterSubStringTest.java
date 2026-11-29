@@ -19,6 +19,7 @@ package io.liftwizard.reladomo.graphql.operation;
 import java.util.Map;
 
 import com.gs.fw.common.mithra.finder.Operation;
+import io.liftwizard.junit.extension.log.marker.LogMarkerTestExtension;
 import io.liftwizard.reladomo.graphql.operation.model.ItemFinder;
 import io.liftwizard.reladomo.test.extension.ReladomoInitializeExtension;
 import org.junit.jupiter.api.Test;
@@ -29,6 +30,9 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class GraphQLQueryToOperationConverterSubStringTest
 {
+	@RegisterExtension
+	final LogMarkerTestExtension logMarkerTestExtension = new LogMarkerTestExtension();
+
 	@RegisterExtension
 	final ReladomoInitializeExtension initializeExtension = new ReladomoInitializeExtension(
 		"reladomo-runtime-configuration/TestReladomoRuntimeConfiguration.xml"

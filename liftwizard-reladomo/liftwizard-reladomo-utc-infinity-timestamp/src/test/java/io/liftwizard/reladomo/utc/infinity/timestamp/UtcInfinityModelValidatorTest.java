@@ -19,17 +19,22 @@ package io.liftwizard.reladomo.utc.infinity.timestamp;
 import java.util.List;
 import java.util.TimeZone;
 
+import io.liftwizard.junit.extension.log.marker.LogMarkerTestExtension;
 import io.liftwizard.reladomo.utc.infinity.timestamp.model.LocalAsOfObjectFinder;
 import io.liftwizard.reladomo.utc.infinity.timestamp.model.LocalTimestampObjectFinder;
 import io.liftwizard.reladomo.utc.infinity.timestamp.model.NewYorkInfinityObjectFinder;
 import io.liftwizard.reladomo.utc.infinity.timestamp.model.UtcCompliantObjectFinder;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.RegisterExtension;
 
 import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class UtcInfinityModelValidatorTest
 {
+	@RegisterExtension
+	private final LogMarkerTestExtension logMarkerTestExtension = new LogMarkerTestExtension();
+
 	@Test
 	void compliantModel()
 	{
