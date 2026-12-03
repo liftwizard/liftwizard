@@ -33,6 +33,12 @@ import io.dropwizard.util.Duration;
 import io.dropwizard.validation.MinDuration;
 import io.dropwizard.validation.ValidationMethod;
 
+/**
+ * Configures a Dropwizard-managed, instrumented {@link ExecutorService}.
+ *
+ * <p>
+ * The pool keeps {@code minThreads} threads alive when idle (unless {@code allowCoreThreadTimeOut} is set), starts new threads up to {@code maxThreads} while all existing threads are busy, and queues tasks without bound once all {@code maxThreads} threads are busy. Threads above {@code minThreads} stop after {@code keepAliveTime} idle.
+ */
 public class ExecutorServiceFactory
 {
 	@Valid
@@ -71,14 +77,16 @@ public class ExecutorServiceFactory
 	@JsonIgnore
 	public ExecutorService build(LifecycleEnvironment environment, MetricRegistry metricRegistry)
 	{
-		// ThreadPoolExecutor only grows past its core size when the work queue rejects a task, and the default
-		// queue is unbounded, so a core size below maxThreads would never be exceeded. Size the core at maxThreads
-		// and let idle core threads time out when the pool is meant to shrink below maxThreads.
+		// Dropwizard's default unbounded LinkedBlockingQueue never lets ThreadPoolExecutor grow past minThreads.
+		// This queue grows the pool to maxThreads first and queues only the tasks that arrive while it is full.
+		var workQueue = new GrowBeforeQueueingWorkQueue();
 		ExecutorService executorService = environment
 			.executorService(this.nameFormat)
-			.minThreads(this.maxThreads)
+			.minThreads(this.minThreads)
 			.maxThreads(this.maxThreads)
-			.allowCoreThreadTimeOut(this.allowCoreThreadTimeOut || this.minThreads < this.maxThreads)
+			.allowCoreThreadTimeOut(this.allowCoreThreadTimeOut)
+			.workQueue(workQueue)
+			.rejectedExecutionHandler(workQueue)
 			.keepAliveTime(this.keepAliveTime)
 			.shutdownTime(this.shutdownTime)
 			.build();

@@ -17,8 +17,10 @@
 package io.liftwizard.dropwizard.configuration.executor;
 
 import java.io.IOException;
+import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
+import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
 import com.codahale.metrics.MetricRegistry;
@@ -29,7 +31,10 @@ import io.dropwizard.configuration.JsonConfigurationFactory;
 import io.dropwizard.configuration.ResourceConfigurationSourceProvider;
 import io.dropwizard.jackson.Jackson;
 import io.dropwizard.jersey.validation.Validators;
+import io.dropwizard.lifecycle.ExecutorServiceManager;
+import io.dropwizard.lifecycle.JettyManaged;
 import io.dropwizard.lifecycle.setup.LifecycleEnvironment;
+import io.dropwizard.util.Duration;
 import io.liftwizard.junit.extension.log.marker.LogMarkerTestExtension;
 import io.liftwizard.serialization.jackson.config.ObjectMapperConfig;
 import org.junit.jupiter.api.Test;
@@ -40,6 +45,8 @@ import static org.assertj.core.api.Assertions.fail;
 
 class ExecutorServiceFactoryTest
 {
+	private static final long KEEP_ALIVE_MILLIS = 20;
+
 	@RegisterExtension
 	private final LogMarkerTestExtension logMarkerTestExtension = new LogMarkerTestExtension();
 
@@ -105,46 +112,108 @@ class ExecutorServiceFactoryTest
 	}
 
 	@Test
-	void poolGrowsToMaxThreads()
+	void poolGrowsToMaxThreadsThenShrinksToMinThreads()
 		throws Exception
 	{
-		var executorServiceFactory = new ExecutorServiceFactory();
-		executorServiceFactory.setNameFormat("grow-test-%d");
-		executorServiceFactory.setMinThreads(0);
-		executorServiceFactory.setMaxThreads(4);
-
-		var metricRegistry = new MetricRegistry();
+		var executorServiceFactory = ExecutorServiceFactoryTest.newExecutorServiceFactory("grow-test-%d", 2, 4);
+		var lifecycleEnvironment = new LifecycleEnvironment(new MetricRegistry());
 		ExecutorService executorService = executorServiceFactory.build(
-			new LifecycleEnvironment(metricRegistry),
-			metricRegistry
+			lifecycleEnvironment,
+			lifecycleEnvironment.getMetricRegistry()
 		);
+		ThreadPoolExecutor threadPoolExecutor = ExecutorServiceFactoryTest.getThreadPoolExecutor(lifecycleEnvironment);
 		try
 		{
 			var allRunning = new CountDownLatch(4);
 			var release = new CountDownLatch(1);
 			for (var i = 0; i < 4; i++)
 			{
-				executorService.execute(() ->
-				{
-					allRunning.countDown();
-					try
-					{
-						release.await();
-					}
-					catch (InterruptedException e)
-					{
-						Thread.currentThread().interrupt();
-					}
-				});
+				executorService.execute(() -> ExecutorServiceFactoryTest.block(allRunning, release));
 			}
 
 			boolean allTasksRanConcurrently = allRunning.await(5, TimeUnit.SECONDS);
 			release.countDown();
 			assertThat(allTasksRanConcurrently).isTrue();
+
+			long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(5);
+			while (threadPoolExecutor.getPoolSize() > 2 && System.nanoTime() < deadline)
+			{
+				Thread.onSpinWait();
+			}
+			// Wait several keepAliveTimes so that any idle thread allowed to time out has done so.
+			Thread.sleep(KEEP_ALIVE_MILLIS * 10);
+			assertThat(threadPoolExecutor.getPoolSize()).isEqualTo(2);
 		}
 		finally
 		{
 			executorService.shutdownNow();
+		}
+	}
+
+	@Test
+	void tasksBeyondMaxThreadsQueueForPoolThreads()
+		throws Exception
+	{
+		var executorServiceFactory = ExecutorServiceFactoryTest.newExecutorServiceFactory("overflow-test-%d", 1, 2);
+		var lifecycleEnvironment = new LifecycleEnvironment(new MetricRegistry());
+		ExecutorService executorService = executorServiceFactory.build(
+			lifecycleEnvironment,
+			lifecycleEnvironment.getMetricRegistry()
+		);
+		ThreadPoolExecutor threadPoolExecutor = ExecutorServiceFactoryTest.getThreadPoolExecutor(lifecycleEnvironment);
+		try
+		{
+			var allRunning = new CountDownLatch(2);
+			var release = new CountDownLatch(1);
+			for (var i = 0; i < 2; i++)
+			{
+				executorService.execute(() -> ExecutorServiceFactoryTest.block(allRunning, release));
+			}
+			assertThat(allRunning.await(5, TimeUnit.SECONDS)).isTrue();
+
+			var overflowThreadName = new CompletableFuture<String>();
+			executorService.execute(() -> overflowThreadName.complete(Thread.currentThread().getName()));
+			int queuedWhileSaturated = threadPoolExecutor.getQueue().size();
+			int poolSizeWhileSaturated = threadPoolExecutor.getPoolSize();
+			release.countDown();
+
+			assertThat(queuedWhileSaturated).isEqualTo(1);
+			assertThat(poolSizeWhileSaturated).isEqualTo(2);
+			assertThat(overflowThreadName.get(5, TimeUnit.SECONDS)).startsWith("overflow-test-");
+		}
+		finally
+		{
+			executorService.shutdownNow();
+		}
+	}
+
+	private static ExecutorServiceFactory newExecutorServiceFactory(String nameFormat, int minThreads, int maxThreads)
+	{
+		var executorServiceFactory = new ExecutorServiceFactory();
+		executorServiceFactory.setNameFormat(nameFormat);
+		executorServiceFactory.setMinThreads(minThreads);
+		executorServiceFactory.setMaxThreads(maxThreads);
+		executorServiceFactory.setKeepAliveTime(Duration.milliseconds(KEEP_ALIVE_MILLIS));
+		return executorServiceFactory;
+	}
+
+	private static ThreadPoolExecutor getThreadPoolExecutor(LifecycleEnvironment lifecycleEnvironment)
+	{
+		var jettyManaged = (JettyManaged) lifecycleEnvironment.getManagedObjects().getFirst();
+		var executorServiceManager = (ExecutorServiceManager) jettyManaged.getManaged();
+		return (ThreadPoolExecutor) executorServiceManager.getExecutor();
+	}
+
+	private static void block(CountDownLatch running, CountDownLatch release)
+	{
+		running.countDown();
+		try
+		{
+			release.await();
+		}
+		catch (InterruptedException e)
+		{
+			Thread.currentThread().interrupt();
 		}
 	}
 
