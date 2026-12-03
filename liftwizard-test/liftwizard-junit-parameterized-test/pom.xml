@@ -27,6 +27,12 @@
     <name>Liftwizard JUnit Parameterized Test</name>
     <description>Tests JUnit parameterized test compatibility to catch version mismatches between junit-jupiter-api and junit-jupiter-params</description>
 
+    <properties>
+        <maven.deploy.skip>true</maven.deploy.skip>
+        <skipNexusStagingDeployMojo>true</skipNexusStagingDeployMojo>
+        <skipPublishing>true</skipPublishing>
+    </properties>
+
     <dependencies>
 
         <dependency>
