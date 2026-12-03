@@ -41,11 +41,22 @@ runs:
           echo "MAVEN_ARGS=${MAVEN_ARGS:+$MAVEN_ARGS }--global-settings $settings"
         } >> "$GITHUB_ENV"
 
+    # Resolving the recipe modules asks Maven Central about each one, and Central answers HTTP 429 when every job of every build asks. The resolution is stored next to the plugin dependencies it was made for, so a restored file is only used while those are unchanged.
+    - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      if: inputs.build-recipes == 'true'
+      with:
+        key: openrewrite-recipe-resolution-${{ hashFiles('**/pom.xml') }}
+        path: ${{ runner.temp }}/openrewrite-recipe-resolution
+        restore-keys: |
+          openrewrite-recipe-resolution-
+
     # The key covers the resolved modules and versions, so bumping a version in a POM rebuilds the cache. It also covers this action's files, which hashFiles cannot read when another repository uses the action.
     - name: Compute recipe cache key
       if: inputs.build-recipes == 'true'
       id: key
       shell: bash
+      env:
+        OPENREWRITE_RECIPE_RESOLUTION_FILE: ${{ runner.temp }}/openrewrite-recipe-resolution/recipe-resolution.txt
       run: |
         hash=$({ "$GITHUB_ACTION_PATH/build-openrewrite-recipes.sh" --list; cat "$GITHUB_ACTION_PATH"/*; } | sha256sum | cut -c1-16)
         echo "key=openrewrite-recipes-$hash" >> "$GITHUB_OUTPUT"
@@ -60,4 +71,6 @@ runs:
     - name: Build source-available OpenRewrite recipes
       if: inputs.build-recipes == 'true'
       shell: bash
+      env:
+        OPENREWRITE_RECIPE_RESOLUTION_FILE: ${{ runner.temp }}/openrewrite-recipe-resolution/recipe-resolution.txt
       run: "$GITHUB_ACTION_PATH/build-openrewrite-recipes.sh"
