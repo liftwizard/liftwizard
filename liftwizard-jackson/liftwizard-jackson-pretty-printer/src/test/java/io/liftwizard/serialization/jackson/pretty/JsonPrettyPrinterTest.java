@@ -79,6 +79,7 @@ class JsonPrettyPrinterTest
 		String last = "z".repeat(104);
 
 		// language=JSON
+		// prettier-ignore
 		var compactJson = """
 			{
 				"a": ["b", "c"],
@@ -169,6 +170,7 @@ class JsonPrettyPrinterTest
 		throws JsonProcessingException
 	{
 		// language=JSON
+		// prettier-ignore
 		var compactJson = """
 			{"a": {}, "b": {"c": 1, "g": {"h": [1]}}, "d": [{"e": {}}, []], "f": []}
 			""";
@@ -204,6 +206,7 @@ class JsonPrettyPrinterTest
 		throws JsonProcessingException
 	{
 		// language=JSON
+		// prettier-ignore
 		var compactJson = """
 			{"a": [{"b": {"c": [{"d": {"e": true}}]}}]}
 			""";
@@ -238,6 +241,7 @@ class JsonPrettyPrinterTest
 		throws JsonProcessingException
 	{
 		// language=JSON
+		// prettier-ignore
 		var compactJson = """
 			{"a": {}, "b": {"c": {}}}
 			""";
@@ -262,6 +266,7 @@ class JsonPrettyPrinterTest
 		throws JsonProcessingException
 	{
 		// language=JSON
+		// prettier-ignore
 		var compactJson = """
 			[{}, {"a": {}}]
 			""";
@@ -285,6 +290,7 @@ class JsonPrettyPrinterTest
 		throws JsonProcessingException
 	{
 		// language=JSON
+		// prettier-ignore
 		var compactJson = """
 			[{"a": {"b": null}}, 1, "x", []]
 			""";
@@ -313,6 +319,7 @@ class JsonPrettyPrinterTest
 		throws JsonProcessingException
 	{
 		// language=JSON
+		// prettier-ignore
 		var compactJson = """
 			{"\\": {": "\\": {", "b": {"c": "\\": {"}}
 			""";
