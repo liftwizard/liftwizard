@@ -72,7 +72,7 @@ public class LocalDateCoercing
 			return temporalAccessor;
 		}
 
-		// Matches ReladomoLocalDateDataFetcher, which converts with java.sql.Date.toLocalDate() in the system default time zone
+		// java.sql.Date.toInstant() throws UnsupportedOperationException, so convert with toLocalDate(), which reads the date in the system default time zone
 		if (input instanceof java.sql.Date sqlDate)
 		{
 			return sqlDate.toLocalDate();
