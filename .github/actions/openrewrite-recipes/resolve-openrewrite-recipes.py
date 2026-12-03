@@ -3,6 +3,8 @@
 The starting point is every org.openrewrite.recipe dependency of rewrite-maven-plugin in the effective POMs given as arguments. From there it follows the dependencies in each module's official POM on the Code Genome Project. A module has to be built when its jar is missing from Maven Central and Code Genome refuses it, which Code Genome does for every module under the Moderne Source Available License, even for versions that are also on Maven Central.
 
 Credentials come from the CODEGENOME_USERNAME and CODEGENOME_TOKEN environment variables.
+
+With --resolution-file PATH as the first arguments, the result is stored in that file and reused, without any request, for as long as the plugin's dependencies stay the same.
 """
 
 import os
@@ -45,7 +47,41 @@ def plugin_recipes(effective_pom):
             yield from recipe_dependencies(plugin)
 
 
+def read_resolution(resolution_file, header):
+    if resolution_file is None or not os.path.exists(resolution_file):
+        return None
+    with open(resolution_file) as file:
+        lines = file.read().splitlines()
+    if not lines or lines[0] != header:
+        return None
+    return lines[1:]
+
+
+def write_resolution(resolution_file, header, modules):
+    if resolution_file is None:
+        return
+    os.makedirs(os.path.dirname(resolution_file), exist_ok=True)
+    with open(resolution_file, "w") as file:
+        file.write("\n".join([header, *modules]) + "\n")
+
+
 def main():
+    arguments = sys.argv[1:]
+    resolution_file = None
+    if arguments[:1] == ["--resolution-file"]:
+        resolution_file = arguments[1]
+        arguments = arguments[2:]
+
+    plugin_modules = sorted({recipe for effective_pom in arguments for recipe in plugin_recipes(effective_pom)})
+
+    # A released version never changes, so the answer for the same plugin dependencies is reused instead of asking Maven Central and Code Genome again. Central answers HTTP 429 when every job of every build asks.
+    header = "# " + " ".join(f"{artifact_id}:{version}" for artifact_id, version in plugin_modules)
+    resolution = read_resolution(resolution_file, header)
+    if resolution is not None:
+        for module in resolution:
+            print(module)
+        return
+
     ordered = []
     visited = set()
 
@@ -61,10 +97,12 @@ def main():
         if not on_central(artifact_id, version) and curl("--output", "/dev/null", "--write-out", "%{http_code}", f"{base}.jar") == "403":
             ordered.append(module)
 
-    for module in sorted({recipe for effective_pom in sys.argv[1:] for recipe in plugin_recipes(effective_pom)}):
+    for module in plugin_modules:
         visit(module)
-    for artifact_id, version in ordered:
-        print(f"{artifact_id}:{version}")
+    modules = [f"{artifact_id}:{version}" for artifact_id, version in ordered]
+    write_resolution(resolution_file, header, modules)
+    for module in modules:
+        print(module)
 
 
 main()

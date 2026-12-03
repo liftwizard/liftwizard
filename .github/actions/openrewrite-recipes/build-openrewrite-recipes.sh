@@ -15,6 +15,8 @@ LOCAL_REPOSITORY="$HOME/.m2/repository/org/openrewrite/recipe"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # Relative to the working directory rather than this script, because other repositories run it from the action's checkout.
 WORK_DIR="$PWD/target/openrewrite-recipes"
+# The action points this at a directory it caches, so that most jobs resolve the recipe modules without asking Maven Central.
+RESOLUTION_FILE="${OPENREWRITE_RECIPE_RESOLUTION_FILE:-$WORK_DIR/recipe-resolution.txt}"
 
 if [[ -z "${CODEGENOME_USERNAME:-}" || -z "${CODEGENOME_TOKEN:-}" ]]; then
     eval "$(python3 -I -c '
@@ -43,7 +45,7 @@ for profile in rewrite-maven-plugin rewrite-maven-plugin-dryRun rewrite-maven-pl
         -Doutput="$WORK_DIR/effective-pom-$profile.xml"
     effective_poms+=("$WORK_DIR/effective-pom-$profile.xml")
 done
-resolved="$(python3 -I "$SCRIPT_DIR/resolve-openrewrite-recipes.py" "${effective_poms[@]}")"
+resolved="$(python3 -I "$SCRIPT_DIR/resolve-openrewrite-recipes.py" --resolution-file "$RESOLUTION_FILE" "${effective_poms[@]}")"
 RECIPES=()
 if [[ -n "$resolved" ]]; then
     mapfile -t RECIPES <<< "$resolved"
