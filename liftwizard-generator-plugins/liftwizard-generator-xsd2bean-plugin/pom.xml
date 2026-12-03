@@ -75,8 +75,14 @@
         </dependency>
 
         <dependency>
-            <groupId>org.sonatype.plexus</groupId>
+            <groupId>org.codehaus.plexus</groupId>
             <artifactId>plexus-build-api</artifactId>
+            <exclusions>
+                <exclusion>
+                    <groupId>javax.inject</groupId>
+                    <artifactId>javax.inject</artifactId>
+                </exclusion>
+            </exclusions>
         </dependency>
 
         <dependency>
@@ -84,11 +90,11 @@
             <artifactId>jsr305</artifactId>
         </dependency>
 
-        <!-- Added to replace javax.inject (used transitively by Maven plugins) -->
+        <!-- Maven 3 core supplies javax.inject; Sisu does not read jakarta.inject until Maven 4 -->
         <dependency>
-            <groupId>jakarta.inject</groupId>
-            <artifactId>jakarta.inject-api</artifactId>
-            <scope>runtime</scope>
+            <groupId>javax.inject</groupId>
+            <artifactId>javax.inject</artifactId>
+            <scope>provided</scope>
         </dependency>
 
     </dependencies>

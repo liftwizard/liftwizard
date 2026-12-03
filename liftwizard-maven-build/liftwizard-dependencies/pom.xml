@@ -372,9 +372,9 @@
             </dependency>
 
             <dependency>
-                <groupId>org.sonatype.plexus</groupId>
+                <groupId>org.codehaus.plexus</groupId>
                 <artifactId>plexus-build-api</artifactId>
-                <version>0.0.7</version>
+                <version>1.4.0</version>
             </dependency>
 
             <dependency>

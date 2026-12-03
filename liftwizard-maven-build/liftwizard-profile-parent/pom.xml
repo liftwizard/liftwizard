@@ -1308,7 +1308,10 @@
                                     <excludes>
                                         <exclude>javax.inject:javax.inject</exclude>
                                     </excludes>
-                                    <message>javax.inject is banned. Use Jakarta Inject (jakarta.inject:jakarta.inject-api) instead.</message>
+                                    <includes>
+                                        <include>javax.inject:javax.inject:*:jar:provided</include>
+                                    </includes>
+                                    <message>javax.inject is banned outside provided scope. Use Jakarta Inject (jakarta.inject:jakarta.inject-api) instead. Maven plugins may declare javax.inject at provided scope because Maven 3 core supplies it.</message>
                                 </bannedDependencies>
                                 <bannedDependencies>
                                     <excludes>

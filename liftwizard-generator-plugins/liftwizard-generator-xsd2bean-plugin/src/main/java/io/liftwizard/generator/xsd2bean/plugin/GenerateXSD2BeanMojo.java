@@ -22,17 +22,18 @@ import java.util.Collection;
 import java.util.Set;
 
 import javax.annotation.Nonnull;
+import javax.inject.Inject;
 
 import com.gs.fw.common.freyaxml.generator.FreyaXmlException;
 import com.gs.fw.common.freyaxml.generator.FreyaXmlGenerator;
 import org.apache.maven.plugin.AbstractMojo;
 import org.apache.maven.plugin.MojoExecutionException;
-import org.apache.maven.plugins.annotations.Component;
 import org.apache.maven.plugins.annotations.LifecyclePhase;
 import org.apache.maven.plugins.annotations.Mojo;
 import org.apache.maven.plugins.annotations.Parameter;
 import org.apache.maven.plugins.annotations.ResolutionScope;
 import org.apache.maven.project.MavenProject;
+import org.codehaus.plexus.build.BuildContext;
 import org.codehaus.plexus.compiler.util.scan.InclusionScanException;
 import org.codehaus.plexus.compiler.util.scan.SimpleSourceInclusionScanner;
 import org.codehaus.plexus.compiler.util.scan.SourceInclusionScanner;
@@ -41,7 +42,6 @@ import org.codehaus.plexus.compiler.util.scan.mapping.SuffixMapping;
 import org.eclipse.collections.api.factory.Sets;
 import org.eclipse.collections.api.set.MutableSet;
 import org.eclipse.collections.impl.utility.Iterate;
-import org.sonatype.plexus.build.incremental.BuildContext;
 
 /**
  * Based on Antlr4Mojo in the antlr project.
@@ -57,8 +57,7 @@ import org.sonatype.plexus.build.incremental.BuildContext;
 public class GenerateXSD2BeanMojo
 	extends AbstractMojo
 {
-	@Component
-	private BuildContext buildContext;
+	private final BuildContext buildContext;
 
 	@Parameter(defaultValue = "${project}", required = true, readonly = true)
 	private MavenProject mavenProject;
@@ -102,6 +101,12 @@ public class GenerateXSD2BeanMojo
 
 	@Parameter(property = "generateTopLevelSubstitutionElements")
 	private boolean generateTopLevelSubstitutionElements;
+
+	@Inject
+	public GenerateXSD2BeanMojo(BuildContext buildContext)
+	{
+		this.buildContext = buildContext;
+	}
 
 	private void addSourceRoot(@Nonnull File outputDir)
 	{
