@@ -33,7 +33,6 @@
         <module>liftwizard-config-connection-manager</module>
         <module>liftwizard-config-reladomo</module>
         <module>liftwizard-connection-manager-h2-memory</module>
-        <module>liftwizard-connection-manager-heroku</module>
         <module>liftwizard-connection-manager-holder</module>
         <module>liftwizard-connection-manager</module>
         <module>liftwizard-ddl-executor</module>

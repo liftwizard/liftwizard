@@ -578,12 +578,6 @@
 
             <dependency>
                 <groupId>io.liftwizard</groupId>
-                <artifactId>liftwizard-connection-manager-heroku</artifactId>
-                <version>2.1.55-SNAPSHOT</version>
-            </dependency>
-
-            <dependency>
-                <groupId>io.liftwizard</groupId>
                 <artifactId>liftwizard-connection-manager-holder</artifactId>
                 <version>2.1.55-SNAPSHOT</version>
             </dependency>
