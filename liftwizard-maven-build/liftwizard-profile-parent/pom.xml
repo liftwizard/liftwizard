@@ -499,7 +499,7 @@
 
                                 <prettier>
                                     <devDependencies>
-                                        <prettier>3.8.1</prettier>
+                                        <prettier>npm:prettier-next-line@3.10.1</prettier>
                                         <prettier-java-next-line>${prettier-java-next-line.version}</prettier-java-next-line>
                                     </devDependencies>
                                     <configFile>.prettierrc.json5</configFile>
@@ -522,7 +522,7 @@
 
                                     <prettier>
                                         <devDependencies>
-                                            <prettier>3.8.1</prettier>
+                                            <prettier>npm:prettier-next-line@3.10.1</prettier>
                                             <prettier-java-next-line>${prettier-java-next-line.version}</prettier-java-next-line>
                                         </devDependencies>
                                         <configFile>.prettierrc.json5</configFile>
@@ -560,7 +560,7 @@
 
                                 <prettier>
                                     <devDependencies>
-                                        <prettier>3.8.1</prettier>
+                                        <prettier>npm:prettier-next-line@3.10.1</prettier>
                                         <prettier-java-next-line>${prettier-java-next-line.version}</prettier-java-next-line>
                                     </devDependencies>
                                     <configFile>.prettierrc.json5</configFile>
@@ -590,7 +590,7 @@
 
                                     <prettier>
                                         <devDependencies>
-                                            <prettier>3.8.1</prettier>
+                                            <prettier>npm:prettier-next-line@3.10.1</prettier>
                                             <prettier-java-next-line>${prettier-java-next-line.version}</prettier-java-next-line>
                                         </devDependencies>
                                         <configFile>.prettierrc.json5</configFile>

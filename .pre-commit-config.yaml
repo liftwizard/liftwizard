@@ -42,7 +42,7 @@ repos:
       - id: prettier-java
         name: prettier-java-next-line
         # Prettier resolves plugins from the working directory, so load the mise-installed plugin by path.
-        entry: sh -c 'prettier --plugin "$(mise where npm:prettier-java-next-line)/node_modules/prettier-java-next-line/dist/index.mjs" --write "$@"' --
+        entry: sh -c 'prettier-next-line --plugin "$(mise where npm:prettier-java-next-line)/node_modules/prettier-java-next-line/dist/index.mjs" --write "$@"' --
         language: system
         types: [java]
         # OpenRewrite fixtures must match the recipe's emitted style, and IntelliJ file templates are not valid Java.
