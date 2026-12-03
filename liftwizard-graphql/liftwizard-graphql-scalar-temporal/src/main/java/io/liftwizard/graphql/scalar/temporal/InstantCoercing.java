@@ -54,7 +54,14 @@ public class InstantCoercing
 	@Override
 	public String serialize(@Nonnull Object input)
 	{
-		Instant instant = InstantCoercing.getInstant(input);
+		Instant instant =
+			input instanceof Date date ?
+				date.toInstant() :
+				InstantCoercing.toInstant(
+					input,
+					CoercingSerializeException::new,
+					"Expected something we can convert to 'java.time.OffsetDateTime' but was '%s'."
+				);
 		try
 		{
 			return DateTimeFormatter.ISO_OFFSET_DATE_TIME.withZone(ZoneOffset.UTC).format(instant);
@@ -68,7 +75,17 @@ public class InstantCoercing
 		}
 	}
 
-	private static Instant getInstant(Object input)
+	@Override
+	public Instant parseValue(@Nonnull Object input)
+	{
+		return InstantCoercing.toInstant(input, CoercingParseValueException::new, "Expected a 'String' but was '%s'.");
+	}
+
+	private static Instant toInstant(
+		Object input,
+		Function<String, RuntimeException> exceptionMaker,
+		String rejectionMessage
+	)
 	{
 		if (input instanceof Instant instant)
 		{
@@ -85,57 +102,12 @@ public class InstantCoercing
 			return zonedDateTime.toInstant();
 		}
 
-		if (input instanceof Date date)
+		if (input instanceof String inputString)
 		{
-			return date.toInstant();
+			return InstantCoercing.parseOffsetDateTime(inputString, exceptionMaker).toInstant();
 		}
 
-		if (input instanceof String)
-		{
-			String inputString = input.toString();
-			OffsetDateTime parsedOffsetDateTime = InstantCoercing.parseOffsetDateTime(
-				inputString,
-				CoercingSerializeException::new
-			);
-			return parsedOffsetDateTime.toInstant();
-		}
-
-		String error = "Expected something we can convert to 'java.time.OffsetDateTime' but was '%s'.".formatted(
-			InstantCoercing.typeName(input)
-		);
-		throw new CoercingSerializeException(error);
-	}
-
-	@Override
-	public Instant parseValue(@Nonnull Object input)
-	{
-		if (input instanceof Instant instant)
-		{
-			return instant;
-		}
-
-		if (input instanceof OffsetDateTime offsetDateTime)
-		{
-			return offsetDateTime.toInstant();
-		}
-
-		if (input instanceof ZonedDateTime zonedDateTime)
-		{
-			return zonedDateTime.toOffsetDateTime().toInstant();
-		}
-
-		if (input instanceof String)
-		{
-			String inputString = input.toString();
-			OffsetDateTime parsedOffsetDateTime = InstantCoercing.parseOffsetDateTime(
-				inputString,
-				CoercingParseValueException::new
-			);
-			return parsedOffsetDateTime.toInstant();
-		}
-
-		String error = "Expected a 'String' but was '%s'.".formatted(InstantCoercing.typeName(input));
-		throw new CoercingParseValueException(error);
+		throw exceptionMaker.apply(rejectionMessage.formatted(InstantCoercing.typeName(input)));
 	}
 
 	@Override
