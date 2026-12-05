@@ -47,12 +47,26 @@ public class ZoneIdNameValidator
 		.toSortedList()
 		.toImmutable();
 
+	static final String DEFAULT_MESSAGE = "is not a time zone ID";
+
+	private boolean customMessage;
+
+	@Override
+	public void initialize(ZoneIdName constraintAnnotation)
+	{
+		this.customMessage = !DEFAULT_MESSAGE.equals(constraintAnnotation.message());
+	}
+
 	@Override
 	public boolean isValid(String value, ConstraintValidatorContext context)
 	{
 		if (value == null || isZoneId(value))
 		{
 			return true;
+		}
+		if (this.customMessage)
+		{
+			return false;
 		}
 
 		context.disableDefaultConstraintViolation();

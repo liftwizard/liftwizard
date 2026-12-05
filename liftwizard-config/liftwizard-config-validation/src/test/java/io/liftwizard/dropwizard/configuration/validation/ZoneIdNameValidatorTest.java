@@ -85,6 +85,13 @@ class ZoneIdNameValidatorTest
 				"timeZoneName '${1+1}{value}\\' is not a time zone ID. See java.time.ZoneId.getAvailableZoneIds() for all IDs."
 			)
 		);
+		// a custom message replaces the generated one
+		Set<String> customMessages = this.validator
+			.validate(new CustomMessageTimeZoneHolder("America/NewYork"))
+			.stream()
+			.map((violation) -> violation.getPropertyPath() + " " + violation.getMessage())
+			.collect(Collectors.toSet());
+		assertThat(customMessages).hasSameElementsAs(Set.of("timeZoneName must name a zone"));
 	}
 
 	private Set<String> validate(String timeZoneName)
@@ -106,6 +113,22 @@ class ZoneIdNameValidatorTest
 		}
 
 		@ZoneIdName
+		public String getTimeZoneName()
+		{
+			return this.timeZoneName;
+		}
+	}
+
+	static final class CustomMessageTimeZoneHolder
+	{
+		private final String timeZoneName;
+
+		CustomMessageTimeZoneHolder(String timeZoneName)
+		{
+			this.timeZoneName = timeZoneName;
+		}
+
+		@ZoneIdName(message = "must name a zone")
 		public String getTimeZoneName()
 		{
 			return this.timeZoneName;

@@ -19,9 +19,6 @@ package io.liftwizard.dropwizard.configuration.datasource;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Map.Entry;
-import java.util.function.Function;
-import java.util.stream.Collectors;
 
 import javax.annotation.Nonnull;
 import javax.validation.Valid;
@@ -34,7 +31,9 @@ import io.dropwizard.db.ManagedDataSource;
 import io.dropwizard.lifecycle.setup.LifecycleEnvironment;
 import io.dropwizard.validation.ValidationMethod;
 import io.liftwizard.dropwizard.db.NamedDataSourceFactory;
+import org.eclipse.collections.api.bag.MutableBag;
 import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.api.list.MutableList;
 
 public class NamedDataSourcesFactory
 {
@@ -55,6 +54,11 @@ public class NamedDataSourcesFactory
 	{
 		this.namedDataSourceFactories = namedDataSourceFactories;
 		this.namedDataSourceFactoriesByName = new LinkedHashMap<>();
+		if (namedDataSourceFactories == null)
+		{
+			// @NotNull reports the missing list
+			return;
+		}
 		for (NamedDataSourceFactory namedDataSourceFactory : namedDataSourceFactories)
 		{
 			this.namedDataSourceFactoriesByName.put(namedDataSourceFactory.getName(), namedDataSourceFactory);
@@ -65,20 +69,19 @@ public class NamedDataSourcesFactory
 	@JsonIgnore
 	public boolean isValidDataSourceNames()
 	{
-		List<String> orderedDataSourceNames = this.namedDataSourceFactories
-			.stream()
-			.map(NamedDataSourceFactory::getName)
-			.toList();
-		Map<String, Long> frequencies = orderedDataSourceNames
-			.stream()
-			.collect(Collectors.groupingBy(Function.identity(), LinkedHashMap::new, Collectors.counting()));
+		if (this.namedDataSourceFactories == null)
+		{
+			// @NotNull reports the missing list
+			return true;
+		}
 
-		List<String> duplicateDataSourceNames = frequencies
-			.entrySet()
-			.stream()
-			.filter((m) -> m.getValue() > 1)
-			.map(Entry::getKey)
-			.toList();
+		MutableList<String> orderedDataSourceNames = Lists.mutable
+			.withAll(this.namedDataSourceFactories)
+			.collect(NamedDataSourceFactory::getName);
+		MutableBag<String> frequencies = orderedDataSourceNames.toBag();
+		MutableList<String> duplicateDataSourceNames = orderedDataSourceNames
+			.select((name) -> frequencies.occurrencesOf(name) > 1)
+			.distinct();
 
 		if (duplicateDataSourceNames.isEmpty())
 		{

@@ -21,6 +21,7 @@ import java.util.List;
 
 import javax.validation.constraints.NotNull;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.dropwizard.validation.ValidationMethod;
 
@@ -125,13 +126,14 @@ public class H2Factory
 		this.tcpPort = tcpPort;
 	}
 
-	@ValidationMethod(message = "webPort and tcpPort must be non-null if enabled is true")
+	@ValidationMethod(message = "webPort and tcpPort must be non-null and different if enabled is true")
+	@JsonIgnore
 	public boolean isWebPortAndTcpPortDifferent()
 	{
 		if (!this.enabled)
 		{
 			return true;
 		}
-		return this.webPort != null && this.tcpPort != null;
+		return this.webPort != null && this.tcpPort != null && !this.webPort.equals(this.tcpPort);
 	}
 }

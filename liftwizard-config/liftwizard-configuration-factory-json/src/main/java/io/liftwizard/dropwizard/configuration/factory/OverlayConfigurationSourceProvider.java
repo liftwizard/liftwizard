@@ -19,6 +19,7 @@ package io.liftwizard.dropwizard.configuration.factory;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.URI;
 import java.nio.file.Path;
 import java.util.Iterator;
 import java.util.Map.Entry;
@@ -131,6 +132,12 @@ public class OverlayConfigurationSourceProvider
 
 	private static String resolveBasePath(String overlayPath, String extendsPath)
 	{
+		// Path would collapse the "//" after a URL's scheme, so resolve URLs as URIs instead.
+		if (overlayPath.contains("://"))
+		{
+			return URI.create(overlayPath).resolve(extendsPath).toString();
+		}
+
 		Path parent = Path.of(overlayPath).getParent();
 		Path basePath = parent == null ? Path.of(extendsPath) : parent.resolve(extendsPath);
 		return basePath.normalize().toString();
