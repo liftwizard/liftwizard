@@ -11,7 +11,7 @@ default:
     @just --list --unsorted
 
 # Run build and auto-formatters
-verify: mise test-problem-matchers mvn
+verify: mise test-problem-matchers build-openrewrite-recipes mvn
     @echo "Verify checks completed"
 
 # Deprecated alias for `verify`
