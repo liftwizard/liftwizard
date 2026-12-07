@@ -113,13 +113,13 @@ public class InstantCoercing
 	@Override
 	public Instant parseLiteral(@Nonnull Object input)
 	{
-		if (!(input instanceof StringValue))
+		if (!(input instanceof StringValue stringValue))
 		{
 			String error = "Expected AST type 'StringValue' but was '%s'.".formatted(InstantCoercing.typeName(input));
 			throw new CoercingParseLiteralException(error);
 		}
 		return InstantCoercing.parseOffsetDateTime(
-			((StringValue) input).getValue(),
+			stringValue.getValue(),
 			CoercingParseLiteralException::new
 		).toInstant();
 	}
