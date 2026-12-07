@@ -16,7 +16,7 @@ inputs:
 runs:
   using: composite
   steps:
-    # Recipe releases newer than the last ones on Maven Central are only published to the Code Genome Project. The server goes into its own global settings file so that it merges with whatever another step writes to ~/.m2/settings.xml. Maven reads MAVEN_ARGS and the credentials from the environment of later steps.
+    # Recipe releases newer than the last ones on Maven Central are only published to the Code Genome Project. The server goes into its own global settings file so that it merges with whatever another step writes to ~/.m2/settings.xml. Maven reads MAVEN_ARGS and the credentials from the environment of later steps, and build-openrewrite-recipes.sh reads the cached recipe resolution file from it, including when `just rewrite-dry-run` runs the script again.
     - name: Configure Code Genome credentials
       shell: bash
       env:
@@ -39,6 +39,7 @@ runs:
           echo "CODEGENOME_USERNAME=$CODEGENOME_USERNAME"
           echo "CODEGENOME_TOKEN=$CODEGENOME_TOKEN"
           echo "MAVEN_ARGS=${MAVEN_ARGS:+$MAVEN_ARGS }--global-settings $settings"
+          echo "OPENREWRITE_RECIPE_RESOLUTION_FILE=$RUNNER_TEMP/openrewrite-recipe-resolution/recipe-resolution.txt"
         } >> "$GITHUB_ENV"
 
     # Resolving the recipe modules asks Maven Central about each one, and Central answers HTTP 429 when every job of every build asks. The resolution is stored next to the plugin dependencies it was made for, so a restored file is only used while those are unchanged.
@@ -55,8 +56,6 @@ runs:
       if: inputs.build-recipes == 'true'
       id: key
       shell: bash
-      env:
-        OPENREWRITE_RECIPE_RESOLUTION_FILE: ${{ runner.temp }}/openrewrite-recipe-resolution/recipe-resolution.txt
       run: |
         hash=$({ "$GITHUB_ACTION_PATH/build-openrewrite-recipes.sh" --list; cat "$GITHUB_ACTION_PATH"/*; } | sha256sum | cut -c1-16)
         echo "key=openrewrite-recipes-$hash" >> "$GITHUB_OUTPUT"
@@ -71,6 +70,4 @@ runs:
     - name: Build source-available OpenRewrite recipes
       if: inputs.build-recipes == 'true'
       shell: bash
-      env:
-        OPENREWRITE_RECIPE_RESOLUTION_FILE: ${{ runner.temp }}/openrewrite-recipe-resolution/recipe-resolution.txt
       run: "$GITHUB_ACTION_PATH/build-openrewrite-recipes.sh"
