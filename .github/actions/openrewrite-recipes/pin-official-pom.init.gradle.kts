@@ -4,7 +4,7 @@ import org.w3c.dom.Element
 // Pins every dependency to its version in the officially published POM, passed as -PofficialPom=<path>. Without this, the recipe builds resolve latest.integration snapshots instead of the versions the release used.
 
 // Newer jars of these language modules are only downloadable with a Moderne subscription, so they stay on the last version on Maven Central, which build-openrewrite-recipes.sh puts into ~/.m2 first. Recipe modules only compile against them, as provided dependencies, so they never reach a consumer's classpath.
-val subscriptionOnly = setOf("rewrite-javascript", "rewrite-csharp", "rewrite-scala", "rewrite-python", "rewrite-go")
+val subscriptionOnly = setOf("rewrite-javascript", "rewrite-csharp", "rewrite-scala", "rewrite-python", "rewrite-go", "rewrite-ruby")
 val subscriptionOnlyVersion = "8.90.4"
 
 allprojects {

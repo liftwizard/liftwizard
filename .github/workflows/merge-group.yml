@@ -48,7 +48,6 @@ jobs:
         with:
           codegenome-username: ${{ secrets.CODEGENOME_USERNAME }}
           codegenome-token: ${{ secrets.CODEGENOME_TOKEN }}
-          build-recipes: false
 
       - run: just test-problem-matchers
 
@@ -79,7 +78,6 @@ jobs:
         with:
           codegenome-username: ${{ secrets.CODEGENOME_USERNAME }}
           codegenome-token: ${{ secrets.CODEGENOME_TOKEN }}
-          build-recipes: false
 
       - run: just spotbugs
 
@@ -105,7 +103,6 @@ jobs:
         with:
           codegenome-username: ${{ secrets.CODEGENOME_USERNAME }}
           codegenome-token: ${{ secrets.CODEGENOME_TOKEN }}
-          build-recipes: false
 
       - name: Add Error Prone problem matcher
         run: echo "::add-matcher::.github/errorprone.json"
@@ -134,7 +131,6 @@ jobs:
         with:
           codegenome-username: ${{ secrets.CODEGENOME_USERNAME }}
           codegenome-token: ${{ secrets.CODEGENOME_TOKEN }}
-          build-recipes: false
 
       - name: Run maven-enforcer-plugin
         run: just enforcer
@@ -161,7 +157,6 @@ jobs:
         with:
           codegenome-username: ${{ secrets.CODEGENOME_USERNAME }}
           codegenome-token: ${{ secrets.CODEGENOME_TOKEN }}
-          build-recipes: false
 
       - name: Run maven-dependency-plugin
         run: just dependency
@@ -188,7 +183,6 @@ jobs:
         with:
           codegenome-username: ${{ secrets.CODEGENOME_USERNAME }}
           codegenome-token: ${{ secrets.CODEGENOME_TOKEN }}
-          build-recipes: false
 
       - name: Run maven-javadoc-plugin
         run: just javadoc
@@ -220,7 +214,6 @@ jobs:
         with:
           codegenome-username: ${{ secrets.CODEGENOME_USERNAME }}
           codegenome-token: ${{ secrets.CODEGENOME_TOKEN }}
-          build-recipes: false
 
       - name: "Produce Checkstyle XML: Semantics"
         run: just checkstyle-profile --profile checkstyle-semantics --warn
@@ -256,7 +249,6 @@ jobs:
         with:
           codegenome-username: ${{ secrets.CODEGENOME_USERNAME }}
           codegenome-token: ${{ secrets.CODEGENOME_TOKEN }}
-          build-recipes: false
 
       - name: "Produce Checkstyle XML: Strict Semantics"
         run: just checkstyle-profile --profile checkstyle-semantics-strict --warn
@@ -292,7 +284,6 @@ jobs:
         with:
           codegenome-username: ${{ secrets.CODEGENOME_USERNAME }}
           codegenome-token: ${{ secrets.CODEGENOME_TOKEN }}
-          build-recipes: false
 
       - name: "Produce Checkstyle XML: Formatting"
         run: just checkstyle-profile --profile checkstyle-formatting --warn
@@ -352,7 +343,6 @@ jobs:
         with:
           codegenome-username: ${{ secrets.CODEGENOME_USERNAME }}
           codegenome-token: ${{ secrets.CODEGENOME_TOKEN }}
-          build-recipes: false
 
       - name: Run artifact:check-buildplan
         run: just reproducible
@@ -380,7 +370,6 @@ jobs:
         with:
           codegenome-username: ${{ secrets.CODEGENOME_USERNAME }}
           codegenome-token: ${{ secrets.CODEGENOME_TOKEN }}
-          build-recipes: false
 
       - name: "Spotless Check: Formats"
         if: ${{ !cancelled() }}

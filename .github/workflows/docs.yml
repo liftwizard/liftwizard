@@ -42,7 +42,6 @@ jobs:
         with:
           codegenome-username: ${{ secrets.CODEGENOME_USERNAME }}
           codegenome-token: ${{ secrets.CODEGENOME_TOKEN }}
-          build-recipes: false
 
       - name: Set up grahpviz
         run: sudo apt-get install graphviz
