@@ -131,12 +131,12 @@ public class LocalDateCoercing
 	@Override
 	public LocalDate parseLiteral(@Nonnull Object input)
 	{
-		if (!(input instanceof StringValue))
+		if (!(input instanceof StringValue stringValue))
 		{
 			String message = "Expected AST type 'StringValue' but was '" + LocalDateCoercing.typeName(input) + "'.";
 			throw new CoercingParseLiteralException(message);
 		}
-		return this.parseLocalDate(((StringValue) input).getValue(), CoercingParseLiteralException::new);
+		return this.parseLocalDate(stringValue.getValue(), CoercingParseLiteralException::new);
 	}
 
 	private LocalDate parseLocalDate(String s, Function<String, RuntimeException> exceptionMaker)
