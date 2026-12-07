@@ -66,7 +66,7 @@ mise install --quiet "java@$TOOLCHAIN_JDK"
 TOOLCHAIN_JDK_HOME="$(mise where "java@$TOOLCHAIN_JDK")"
 
 # The recipe modules compile against these language modules, whose newer jars are only downloadable with a Moderne subscription. The Gradle builds only look for them in ~/.m2, so put the last versions on Maven Central there. The version must match subscriptionOnlyVersion in pin-official-pom.init.gradle.kts.
-for language in rewrite-javascript rewrite-csharp rewrite-scala rewrite-python rewrite-go; do
+for language in rewrite-javascript rewrite-csharp rewrite-scala rewrite-python rewrite-go rewrite-ruby; do
     mvn --batch-mode --quiet dependency:get -Dtransitive=false -Dartifact="org.openrewrite:$language:8.90.4"
 done
 
