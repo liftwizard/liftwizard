@@ -144,3 +144,21 @@ test("each push.yml job warms up only on its own cache miss, since a hit was sav
 		[],
 	);
 });
+
+// The release job publishes to Maven Central, so it builds from a clean ~/.m2 rather than trusting a cache.
+const jobsWithoutMavenCache = ["release.yml release"];
+
+test("every job that runs Maven restores a Maven cache, since a cold ~/.m2 downloads every dependency and Central answers HTTP 429", () =>
+{
+	const workflows = readdirSync(workflowsDirectory).filter((file) => file.endsWith(".yml"));
+	assert.deepEqual(
+		workflows.flatMap((workflow) =>
+			[...jobs(workflow)]
+				.filter(([, text]) => /\bmvn\b/.test(text))
+				.filter(([job]) => !mavenSteps.some((step) => step.workflow === workflow && step.job === job))
+				.map(([job]) => `${workflow} ${job}`)
+				.filter((workflowJob) => !jobsWithoutMavenCache.includes(workflowJob)),
+		),
+		[],
+	);
+});
