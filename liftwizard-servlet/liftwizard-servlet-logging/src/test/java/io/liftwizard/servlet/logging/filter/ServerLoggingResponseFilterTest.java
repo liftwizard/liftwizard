@@ -121,15 +121,12 @@ class ServerLoggingResponseFilterTest<T>
 			{
 				ContainerResponseContext.class,
 			},
-			(proxy, method, args) ->
-			{
-				return switch (method.getName())
+			(proxy, method, args) -> switch (method.getName())
 				{
 					case "getStatusInfo" -> Status.OK;
 					case "getEntityType" -> entityType;
 					default -> throw new UnsupportedOperationException(method.getName());
-				};
-			}
+				}
 		);
 
 		new ServerLoggingResponseFilter().filter(requestContext, responseContext);

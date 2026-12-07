@@ -64,10 +64,7 @@ public class HelloWorldResource
 			LOGGER.info("Received a date: {}", actualDateTimeParam);
 			return actualDateTimeParam.get().toString();
 		}
-		else
-		{
-			LOGGER.warn("No received date");
-			return null;
-		}
+		LOGGER.warn("No received date");
+		return null;
 	}
 }
