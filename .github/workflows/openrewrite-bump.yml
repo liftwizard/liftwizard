@@ -1,0 +1,61 @@
+name: OpenRewrite bump
+
+# Dependabot never proposes the source-available OpenRewrite recipe modules, so this workflow opens one pull request that bumps every OpenRewrite module to its latest release on the Code Genome Project.
+
+on:
+  schedule:
+    - cron: "0 12 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  openrewrite-bump:
+    runs-on: ubuntu-latest
+    env:
+      BRANCH: openrewrite-bump
+    steps:
+      # Pull requests opened with GITHUB_TOKEN do not trigger the pull request workflows, so the branch and pull request come from liftwizard-bot.
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        id: app-token
+        with:
+          app-id: ${{ secrets.LIFTWIZARD_BOT_APP_ID }}
+          private-key: ${{ secrets.LIFTWIZARD_BOT_PRIVATE_KEY }}
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+
+      - uses: jdx/mise-action@7e2b3c3d1450331892809a84e22e30e3f52c1e92 # v5.5.0
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+
+      - name: Bump OpenRewrite modules
+        id: bump
+        env:
+          CODEGENOME_USERNAME: ${{ secrets.CODEGENOME_USERNAME }}
+          CODEGENOME_TOKEN: ${{ secrets.CODEGENOME_TOKEN }}
+        run: |
+          {
+            echo "bumps<<EOF"
+            node .github/openrewrite-bump.mjs
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Push the bump and open or update its pull request
+        if: steps.bump.outputs.bumps != ''
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          BUMPS: ${{ steps.bump.outputs.bumps }}
+        run: |
+          git config user.name "liftwizard-bot[bot]"
+          git config user.email "liftwizard-bot[bot]@users.noreply.github.com"
+          git switch --create "$BRANCH"
+          git add --update -- '*pom.xml'
+          git commit --message "Bump the OpenRewrite modules to their latest releases on the Code Genome Project." --message "$BUMPS"
+          git push --force origin "$BRANCH"
+          if [[ -z $(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number') ]]; then
+            gh pr create --head "$BRANCH" --title "$(git log -1 --pretty=%s)" --body "$BUMPS"
+          else
+            gh pr edit "$BRANCH" --body "$BUMPS"
+          fi
