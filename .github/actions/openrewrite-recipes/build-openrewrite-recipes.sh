@@ -90,6 +90,8 @@ for recipe in "${RECIPES[@]}"; do
     checkout="$WORK_DIR/$module-$version"
     if [[ ! -d "$checkout" ]]; then
         git clone --quiet --depth 1 --branch "v$version" "https://github.com/openrewrite/$module.git" "$checkout"
+        # A module that did not change between releases has several release tags on the same commit, which the clone fetches as well, and -Prelease.useLastTag=true would name the jar after the newest of them.
+        git -C "$checkout" tag --points-at HEAD | { grep --invert-match --line-regexp "v$version" || true; } | xargs -r git -C "$checkout" tag --delete > /dev/null
     fi
 
     # The rewrite-build Gradle plugin only adds the Code Genome repository when these Gradle properties are set.
