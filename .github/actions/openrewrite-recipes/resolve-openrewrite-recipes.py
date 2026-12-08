@@ -33,6 +33,14 @@ def on_central(artifact_id, version):
     return status == "200"
 
 
+def refused_by_codegenome(base, artifact_id, version):
+    # Code Genome refuses the jars of modules under the Moderne Source Available License with 403, and redirects to the others with 302. Anything else, like a 404 for a release whose jar is not published yet, would leave the module out of the build and fail later where it is compiled against.
+    status = curl("--output", "/dev/null", "--write-out", "%{http_code}", f"{base}.jar")
+    if status not in ("200", "302", "403"):
+        sys.exit(f"Unexpected HTTP {status} from Code Genome for {artifact_id}:{version}")
+    return status == "403"
+
+
 def recipe_dependencies(element):
     for dependency in element.findall("m:dependencies/m:dependency", NAMESPACE):
         scope = dependency.findtext("m:scope", namespaces=NAMESPACE)
@@ -94,7 +102,7 @@ def main():
         pom = ElementTree.fromstring(curl("--fail", "--location", f"{base}.pom"))
         for dependency in recipe_dependencies(pom):
             visit(dependency)
-        if not on_central(artifact_id, version) and curl("--output", "/dev/null", "--write-out", "%{http_code}", f"{base}.jar") == "403":
+        if not on_central(artifact_id, version) and refused_by_codegenome(base, artifact_id, version):
             ordered.append(module)
 
     for module in plugin_modules:
