@@ -38,9 +38,10 @@ fi
 mkdir -p "$WORK_DIR"
 
 # The rewrite-maven-plugin configuration lives in profiles. Each profile gets its own effective POM because activating them together merges their plugin dependencies, hiding some of them. Maven only warns about a profile that does not exist, and the optional ?profile form does not activate profiles inherited from a parent POM. Selecting the root project with --projects rather than --non-recursive keeps the other modules in the reactor, so a parent can import a BOM that is built in the same reactor. In Liftwizard itself, -DskipLiftwizardRewriteModule leaves out liftwizard-rewrite, which the rewrite profiles add as a plugin dependency of its own parent.
+# The help plugin goes by its full coordinates, since the help: prefix makes Maven fetch the plugin metadata from Maven Central on every run, and Central answers HTTP 429 when every job of every build asks.
 effective_poms=()
 for profile in rewrite-maven-plugin rewrite-maven-plugin-dryRun rewrite-maven-plugin-one-off; do
-    mvn --batch-mode --quiet --projects . -DskipLiftwizardRewriteModule help:effective-pom \
+    mvn --batch-mode --quiet --projects . -DskipLiftwizardRewriteModule org.apache.maven.plugins:maven-help-plugin:3.6.0:effective-pom \
         --activate-profiles "$profile" \
         -Doutput="$WORK_DIR/effective-pom-$profile.xml"
     effective_poms+=("$WORK_DIR/effective-pom-$profile.xml")
