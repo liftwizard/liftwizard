@@ -35,7 +35,7 @@ jobs:
 
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          key: maven-main-${{ hashFiles('**/pom.xml', '.github/workflows/push.yml') }}
+          key: maven-main-${{ hashFiles('**/pom.xml', '.github/workflows/push.yml', '.github/actions/openrewrite-recipes/**') }}
           path: ~/.m2/repository
           restore-keys: |
             maven-main-
@@ -65,7 +65,7 @@ jobs:
 
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          key: maven-main-${{ hashFiles('**/pom.xml', '.github/workflows/push.yml') }}
+          key: maven-main-${{ hashFiles('**/pom.xml', '.github/workflows/push.yml', '.github/actions/openrewrite-recipes/**') }}
           path: ~/.m2/repository
           restore-keys: |
             maven-main-
@@ -90,7 +90,7 @@ jobs:
 
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          key: maven-main-${{ hashFiles('**/pom.xml', '.github/workflows/push.yml') }}
+          key: maven-main-${{ hashFiles('**/pom.xml', '.github/workflows/push.yml', '.github/actions/openrewrite-recipes/**') }}
           path: ~/.m2/repository
           restore-keys: |
             maven-main-
@@ -118,7 +118,7 @@ jobs:
 
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          key: maven-main-${{ hashFiles('**/pom.xml', '.github/workflows/push.yml') }}
+          key: maven-main-${{ hashFiles('**/pom.xml', '.github/workflows/push.yml', '.github/actions/openrewrite-recipes/**') }}
           path: ~/.m2/repository
           restore-keys: |
             maven-main-
@@ -144,7 +144,7 @@ jobs:
 
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          key: maven-main-${{ hashFiles('**/pom.xml', '.github/workflows/push.yml') }}
+          key: maven-main-${{ hashFiles('**/pom.xml', '.github/workflows/push.yml', '.github/actions/openrewrite-recipes/**') }}
           path: ~/.m2/repository
           restore-keys: |
             maven-main-
@@ -170,7 +170,7 @@ jobs:
 
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          key: maven-main-${{ hashFiles('**/pom.xml', '.github/workflows/push.yml') }}
+          key: maven-main-${{ hashFiles('**/pom.xml', '.github/workflows/push.yml', '.github/actions/openrewrite-recipes/**') }}
           path: ~/.m2/repository
           restore-keys: |
             maven-main-
@@ -201,7 +201,7 @@ jobs:
 
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          key: maven-main-${{ hashFiles('**/pom.xml', '.github/workflows/push.yml') }}
+          key: maven-main-${{ hashFiles('**/pom.xml', '.github/workflows/push.yml', '.github/actions/openrewrite-recipes/**') }}
           path: ~/.m2/repository
           restore-keys: |
             maven-main-
@@ -236,7 +236,7 @@ jobs:
 
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          key: maven-main-${{ hashFiles('**/pom.xml', '.github/workflows/push.yml') }}
+          key: maven-main-${{ hashFiles('**/pom.xml', '.github/workflows/push.yml', '.github/actions/openrewrite-recipes/**') }}
           path: ~/.m2/repository
           restore-keys: |
             maven-main-
@@ -271,7 +271,7 @@ jobs:
 
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          key: maven-main-${{ hashFiles('**/pom.xml', '.github/workflows/push.yml') }}
+          key: maven-main-${{ hashFiles('**/pom.xml', '.github/workflows/push.yml', '.github/actions/openrewrite-recipes/**') }}
           path: ~/.m2/repository
           restore-keys: |
             maven-main-
@@ -302,7 +302,7 @@ jobs:
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           # Not prefixed with maven-main- so that the other jobs' maven-main- fallback never restores artifacts cached as coming from codegenome, which Maven rechecks against Central in builds without that repository.
-          key: codegenome-maven-rewrite-main-${{ hashFiles('**/pom.xml', '.github/workflows/push.yml') }}
+          key: codegenome-maven-rewrite-main-${{ hashFiles('**/pom.xml', '.github/workflows/push.yml', '.github/actions/openrewrite-recipes/**') }}
           path: ~/.m2/repository
           restore-keys: |
             codegenome-maven-rewrite-main-
@@ -330,7 +330,7 @@ jobs:
 
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          key: maven-main-${{ hashFiles('**/pom.xml', '.github/workflows/push.yml') }}
+          key: maven-main-${{ hashFiles('**/pom.xml', '.github/workflows/push.yml', '.github/actions/openrewrite-recipes/**') }}
           path: ~/.m2/repository
           restore-keys: |
             maven-main-
@@ -357,7 +357,7 @@ jobs:
 
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          key: maven-main-${{ hashFiles('**/pom.xml', '.github/workflows/push.yml') }}
+          key: maven-main-${{ hashFiles('**/pom.xml', '.github/workflows/push.yml', '.github/actions/openrewrite-recipes/**') }}
           path: ~/.m2/repository
           restore-keys: |
             maven-main-
