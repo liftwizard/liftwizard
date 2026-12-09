@@ -16,7 +16,7 @@ permissions:
   contents: read
 
 jobs:
-  # Saves the Maven cache that every pull request and merge queue job restores. Those runs can only restore caches saved on main, so they never save their own. On a cache miss, the warm-up step runs the goals and profiles that only those jobs use, so the cache holds every plugin and plugin dependency they need. The key hashes this file so that changing the warm-up saves a fresh cache.
+  # Saves the Maven cache that every pull request and merge queue job restores. Those runs can only restore caches saved on main, so they never save their own. On a cache miss, the warm-up step runs the goals and profiles that only those jobs use, so the cache holds every plugin and plugin dependency they need. The key hashes this file and the openrewrite-recipes action so that changing the warm-up or the action's Maven plugins saves a fresh cache.
   maven:
     runs-on: ubuntu-latest
     steps:
@@ -27,7 +27,7 @@ jobs:
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         id: maven-cache
         with:
-          key: maven-main-${{ hashFiles('**/pom.xml', '.github/workflows/push.yml') }}
+          key: maven-main-${{ hashFiles('**/pom.xml', '.github/workflows/push.yml', '.github/actions/openrewrite-recipes/**') }}
           path: ~/.m2/repository
           restore-keys: |
             maven-main-
@@ -48,10 +48,12 @@ jobs:
 
       - run: just mvn
 
-      # `just mvn` already covers the tests and the spotless, enforcer, dependency, javadoc, and checkstyle-semantics profiles. It turns on errorprone-strict, which only sets a flag, without errorprone, so the warm-up adds errorprone to download the Error Prone plugins.
+      # `just mvn` already covers the tests and the spotless, enforcer, dependency, javadoc, and checkstyle-semantics profiles. It turns on errorprone-strict, which only sets a flag, without errorprone, so the warm-up adds errorprone to download the Error Prone plugins. The other jobs run the openrewrite-recipes action with its recipes, whose script runs Maven plugins that this job skips with build-recipes: false, so the warm-up runs the script's --list too. The key hashes the action, so changing those plugins saves a fresh cache.
       - name: Warm up the plugins of the other pull request and merge queue jobs
         if: steps.maven-cache.outputs.cache-hit != 'true'
-        run: just mvn --target "verify artifact:check-buildplan checkstyle:check" --profiles="--activate-profiles errorprone,errorprone-patch,spotbugs-maven-plugin,jacoco-maven-plugin,checkstyle-formatting" -- --threads 2C -DskipTests -Dcheckstyle.failOnViolation=false
+        run: |
+          just mvn --target "verify artifact:check-buildplan checkstyle:check" --profiles="--activate-profiles errorprone,errorprone-patch,spotbugs-maven-plugin,jacoco-maven-plugin,checkstyle-formatting" -- --threads 2C -DskipTests -Dcheckstyle.failOnViolation=false
+          .github/actions/openrewrite-recipes/build-openrewrite-recipes.sh --list
 
       # Remove any jars we may have created before actions/cache caches .m2
       - name: "Clean Maven cache"
@@ -69,7 +71,7 @@ jobs:
         id: maven-cache
         with:
           # Not prefixed with maven-main- so that the other jobs' maven-main- fallback never restores artifacts cached as coming from codegenome, which Maven rechecks against Central in builds without that repository.
-          key: codegenome-maven-rewrite-main-${{ hashFiles('**/pom.xml', '.github/workflows/push.yml') }}
+          key: codegenome-maven-rewrite-main-${{ hashFiles('**/pom.xml', '.github/workflows/push.yml', '.github/actions/openrewrite-recipes/**') }}
           path: ~/.m2/repository
           restore-keys: |
             codegenome-maven-rewrite-main-

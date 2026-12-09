@@ -4,10 +4,10 @@ import {test} from "node:test";
 import {isDeepStrictEqual} from "node:util";
 
 // Pull request and merge queue runs can restore caches saved on main, but not each other's. Caches saved outside main only help reruns of the same pull request, crowd main's caches out of the repository's cache quota, and let one job's restore-keys fallback pick up another job's cache that lacks its plugins. So main saves every Maven cache and the other workflows only restore main's keys.
-// The keys hash push.yml so that changing a warm-up step saves a fresh cache instead of hitting one saved without it. The -main- prefixes keep the restore-keys fallback away from the per-job caches that older workflows saved on pull request branches, which a pull request run would otherwise restore before main's cache.
+// The keys hash push.yml and the openrewrite-recipes action so that changing a warm-up step, or a Maven plugin the action runs, saves a fresh cache instead of hitting one saved without it. The -main- prefixes keep the restore-keys fallback away from the per-job caches that older workflows saved on pull request branches, which a pull request run would otherwise restore before main's cache.
 
 const workflowsDirectory = new URL("./workflows/", import.meta.url);
-const hashedFiles = "hashFiles('**/pom.xml', '.github/workflows/push.yml')";
+const hashedFiles = "hashFiles('**/pom.xml', '.github/workflows/push.yml', '.github/actions/openrewrite-recipes/**')";
 const mavenCacheKeys = [`maven-main-\${{ ${hashedFiles} }}`, `codegenome-maven-rewrite-main-\${{ ${hashedFiles} }}`];
 // The codegenome caches may fall back to main's plain Maven cache, but never the other way around, since a plain Maven build rechecks artifacts cached as coming from codegenome against Central.
 const restoreKeysByCacheKey = new Map([
@@ -142,6 +142,14 @@ test("each push.yml job warms up only on its own cache miss, since a hit was sav
 				!jobs(step.workflow).get(step.job).includes(`if: steps.${step.id}.outputs.cache-hit != 'true'`),
 		),
 		[],
+	);
+});
+
+test("push.yml's maven job warms up the Maven plugins of build-openrewrite-recipes.sh, which the other jobs run but it skips with build-recipes: false", () =>
+{
+	assert.match(
+		jobs("push.yml").get("maven"),
+		/\.github\/actions\/openrewrite-recipes\/build-openrewrite-recipes\.sh --list/,
 	);
 });
 
