@@ -62,15 +62,19 @@ jobs:
     if: github.event.pull_request.user.login == 'dependabot[bot]'
     runs-on: ubuntu-latest
     permissions:
-      contents: write
-      pull-requests: write
+      contents: read
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # Auto-merge pushes to main as whoever enabled it, and GitHub runs no workflows for pushes made with GITHUB_TOKEN, so push.yml would never save main's Maven caches. liftwizard-bot enables it instead. Workflows that Dependabot triggers read Dependabot secrets, so the LIFTWIZARD_BOT_* secrets are set there too.
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        id: app-token
+        with:
+          app-id: ${{ secrets.LIFTWIZARD_BOT_APP_ID }}
+          private-key: ${{ secrets.LIFTWIZARD_BOT_PRIVATE_KEY }}
 
       - name: Enable auto-merge for Dependabot PR
-        run: gh pr merge --rebase --auto "${{ github.event.pull_request.number }}"
+        run: gh pr merge --rebase --auto --repo "${{ github.repository }}" "${{ github.event.pull_request.number }}"
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
 
   maven-rewrite-fix:
     runs-on: ubuntu-latest
