@@ -31,6 +31,9 @@ recipeList:
   - org.openrewrite.staticanalysis.ExplicitThis
   - io.liftwizard.staticanalysis.CodeCleanup
   - io.liftwizard.staticanalysis.CommonStaticAnalysis
+  - org.openrewrite.staticanalysis.RemoveUnusedLocalVariables
+  - org.openrewrite.staticanalysis.RemoveUnusedPrivateFields
+  - org.openrewrite.staticanalysis.RemoveUnusedPrivateMethods
   - org.openrewrite.apache.commons.codec.ApacheBase64ToJavaBase64
   - org.openrewrite.apache.commons.io.ApacheCommonsFileUtilsRecipes
   - org.openrewrite.apache.commons.lang.ApacheCommonsStringUtilsRecipes
