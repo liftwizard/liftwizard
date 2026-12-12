@@ -30,11 +30,10 @@ public class ManagedReladomoCleanup
 	@Override
 	public void stop()
 	{
-		// TODO: Figure out which of these cleanups are necessary and which can be deleted
-		MithraManagerProvider.getMithraManager().clearAllQueryCaches();
+		// Drops cached simulated sequence and max-from-table batches, so the next app takes primary keys from its own database.
 		MithraManagerProvider.getMithraManager().cleanUpPrimaryKeyGenerators();
+		// Resets every initialized Finder's portal, with its caches and connection manager, and forgets the cache controllers, so the next app's runtime configuration initializes every class again.
 		MithraManagerProvider.getMithraManager().cleanUpRuntimeCacheControllers();
-		MithraManagerProvider.getMithraManager().getConfigManager().resetAllInitializedClasses();
 	}
 
 	@Override
