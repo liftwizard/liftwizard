@@ -78,12 +78,13 @@ public class ReladomoPurgeAllTestRule
 
 		private void purgeTypes()
 		{
+			// Run the purge once. A deadlock between tests is a test-isolation bug, so it fails instead of Reladomo's default 10 retries hiding it.
 			MithraManagerProvider.getMithraManager().executeTransactionalCommand((tx) ->
 			{
 				MithraManagerProvider.getMithraManager().getRuntimeCacheControllerSet().forEach(this::purgeType);
 
 				return null;
-			});
+			}, 0);
 		}
 
 		private void purgeType(MithraRuntimeCacheController mithraRuntimeCacheController)
