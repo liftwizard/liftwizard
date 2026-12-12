@@ -464,46 +464,6 @@
             </plugin>
 
             <plugin>
-                <artifactId>maven-enforcer-plugin</artifactId>
-                <executions>
-                    <execution>
-                        <id>enforce-requireProfileIdsExist</id>
-                        <configuration>
-                            <rules combine.children="merge">
-                                <banDuplicateClasses>
-                                    <ignoreClasses combine.children="append">
-                                        <ignoreClass>blogspot.software_and_algorithms.stern_library.*</ignoreClass>
-                                        <ignoreClass>com.github.benmanes.caffeine.cache.*</ignoreClass>
-                                        <ignoreClass>com.github.difflib.*</ignoreClass>
-                                        <ignoreClass>com.google.*</ignoreClass>
-                                        <ignoreClass>org.jspecify.*</ignoreClass>
-                                        <ignoreClass>org.pcollections.*</ignoreClass>
-                                    </ignoreClasses>
-                                </banDuplicateClasses>
-                            </rules>
-                        </configuration>
-                    </execution>
-                    <execution>
-                        <id>enforce</id>
-                        <configuration>
-                            <rules combine.children="merge">
-                                <banDuplicateClasses>
-                                    <ignoreClasses combine.children="append">
-                                        <ignoreClass>blogspot.software_and_algorithms.stern_library.*</ignoreClass>
-                                        <ignoreClass>com.github.benmanes.caffeine.cache.*</ignoreClass>
-                                        <ignoreClass>com.github.difflib.*</ignoreClass>
-                                        <ignoreClass>com.google.*</ignoreClass>
-                                        <ignoreClass>org.jspecify.*</ignoreClass>
-                                        <ignoreClass>org.pcollections.*</ignoreClass>
-                                    </ignoreClasses>
-                                </banDuplicateClasses>
-                            </rules>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin>
-
-            <plugin>
                 <groupId>io.liftwizard</groupId>
                 <artifactId>liftwizard-generator-rewrite-plugin</artifactId>
                 <version>${project.version}</version>
@@ -719,4 +679,54 @@
             </plugin>
         </plugins>
     </build>
+
+    <profiles>
+        <profile>
+            <!--The parent maven-enforcer-plugin profile defines banDuplicateClasses with ignoreWhenIdentical. Keep these ignores in the same profile, so the default build does not run a bare banDuplicateClasses rule without ignoreWhenIdentical.-->
+            <id>maven-enforcer-plugin</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <artifactId>maven-enforcer-plugin</artifactId>
+                        <executions>
+                            <execution>
+                                <id>enforce-requireProfileIdsExist</id>
+                                <configuration>
+                                    <rules combine.children="merge">
+                                        <banDuplicateClasses>
+                                            <ignoreClasses combine.children="append">
+                                                <ignoreClass>blogspot.software_and_algorithms.stern_library.*</ignoreClass>
+                                                <ignoreClass>com.github.benmanes.caffeine.cache.*</ignoreClass>
+                                                <ignoreClass>com.github.difflib.*</ignoreClass>
+                                                <ignoreClass>com.google.*</ignoreClass>
+                                                <ignoreClass>org.jspecify.*</ignoreClass>
+                                                <ignoreClass>org.pcollections.*</ignoreClass>
+                                            </ignoreClasses>
+                                        </banDuplicateClasses>
+                                    </rules>
+                                </configuration>
+                            </execution>
+                            <execution>
+                                <id>enforce</id>
+                                <configuration>
+                                    <rules combine.children="merge">
+                                        <banDuplicateClasses>
+                                            <ignoreClasses combine.children="append">
+                                                <ignoreClass>blogspot.software_and_algorithms.stern_library.*</ignoreClass>
+                                                <ignoreClass>com.github.benmanes.caffeine.cache.*</ignoreClass>
+                                                <ignoreClass>com.github.difflib.*</ignoreClass>
+                                                <ignoreClass>com.google.*</ignoreClass>
+                                                <ignoreClass>org.jspecify.*</ignoreClass>
+                                                <ignoreClass>org.pcollections.*</ignoreClass>
+                                            </ignoreClasses>
+                                        </banDuplicateClasses>
+                                    </rules>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 </project>
