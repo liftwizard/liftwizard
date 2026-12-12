@@ -34,11 +34,6 @@
     <dependencies>
 
         <dependency>
-            <groupId>com.goldmansachs.reladomo</groupId>
-            <artifactId>reladomogen</artifactId>
-        </dependency>
-
-        <dependency>
             <groupId>io.liftwizard</groupId>
             <artifactId>liftwizard-maven-reladomo-logger</artifactId>
             <version>${project.version}</version>
@@ -54,6 +49,11 @@
             <groupId>io.liftwizard</groupId>
             <artifactId>liftwizard-temp-files</artifactId>
             <version>${project.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.goldmansachs.reladomo</groupId>
+            <artifactId>reladomogen</artifactId>
         </dependency>
 
         <dependency>
