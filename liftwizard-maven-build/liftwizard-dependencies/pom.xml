@@ -522,25 +522,25 @@
             <dependency>
                 <groupId>com.google.errorprone</groupId>
                 <artifactId>error_prone_annotations</artifactId>
-                <version>2.50.0</version>
+                <version>2.53.0</version>
             </dependency>
 
             <dependency>
                 <groupId>com.google.errorprone</groupId>
                 <artifactId>error_prone_core</artifactId>
-                <version>2.50.0</version>
+                <version>2.53.0</version>
             </dependency>
 
             <dependency>
                 <groupId>tech.picnic.error-prone-support</groupId>
                 <artifactId>error-prone-contrib</artifactId>
-                <version>0.30.0</version>
+                <version>0.31.0</version>
             </dependency>
 
             <dependency>
                 <groupId>tech.picnic.error-prone-support</groupId>
                 <artifactId>refaster-runner</artifactId>
-                <version>0.30.0</version>
+                <version>0.31.0</version>
             </dependency>
 
             <dependency>
