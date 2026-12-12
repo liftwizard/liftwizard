@@ -11,7 +11,7 @@ default:
     @just --list --unsorted
 
 # Run build and auto-formatters
-verify: mise test-problem-matchers build-openrewrite-recipes mvn
+verify: mise test-problem-matchers pom-dependency-order build-openrewrite-recipes mvn
     @echo "Verify checks completed"
 
 # Deprecated alias for `verify`
@@ -28,6 +28,10 @@ mise:
 # `node --test` for GitHub problem matchers
 test-problem-matchers:
     node --test .github/*.test.mjs
+
+# Check POM dependencies are ordered by scope, then Liftwizard, Eclipse Collections, Dropwizard, other, Jakarta
+pom-dependency-order:
+    node .github/pom-dependency-order.mjs
 
 markdownlint:
     markdownlint --config .markdownlint.jsonc  --fix .

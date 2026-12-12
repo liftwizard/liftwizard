@@ -51,6 +51,8 @@ jobs:
 
       - run: just test-problem-matchers
 
+      - run: just pom-dependency-order
+
       - name: Add SLF4J problem matcher
         run: echo "::add-matcher::.github/slf4j.json"
 
