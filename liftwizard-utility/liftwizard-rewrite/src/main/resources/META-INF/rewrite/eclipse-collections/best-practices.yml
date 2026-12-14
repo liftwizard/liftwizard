@@ -34,6 +34,7 @@ recipeList:
   - io.liftwizard.rewrite.eclipse.collections.bestpractices.ECCountToSatisfiesRecipes
   - io.liftwizard.rewrite.eclipse.collections.bestpractices.ECCountEqualsSizeRecipes
   - io.liftwizard.rewrite.eclipse.collections.bestpractices.ECAnySatisfyEqualsToContains
+  - io.liftwizard.rewrite.eclipse.collections.bestpractices.ECSelectByOccurrencesToSelectDuplicates
   - io.liftwizard.rewrite.eclipse.collections.bestpractices.ECStreamAnyMatchToContainsRecipes
   - io.liftwizard.rewrite.eclipse.collections.bestpractices.ECSizeToEmptyRecipes
   - io.liftwizard.rewrite.eclipse.collections.bestpractices.ECCollectIntSumRecipes
