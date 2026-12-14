@@ -18,7 +18,7 @@ class Test
 	}
 
 	// Predicate2<IN, IN> stays, since rewrite-static-analysis 2.76.0 leaves a parameter alone when a type variable of its ? super positions also types another parameter of the method it is passed to, here P of selectWith
-	<T, P> MutableList<T> filterWith(MutableList<T> list, Predicate2<T, P> predicate, P param)
+	<T, P> MutableList<T> filterWith(MutableList<T> list, Predicate2<? super T, ? super P> predicate, P param)
 	{
 		return list.selectWith(predicate, param);
 	}
@@ -30,7 +30,7 @@ class Test
 	}
 
 	// Procedure2<IN, IN> stays, since rewrite-static-analysis 2.76.0 leaves a parameter alone when a type variable of its ? super positions also types another parameter of the method it is passed to, here P of forEachWith
-	<T, P> void processWith(MutableList<T> list, Procedure2<T, P> procedure, P param)
+	<T, P> void processWith(MutableList<T> list, Procedure2<? super T, ? super P> procedure, P param)
 	{
 		list.forEachWith(procedure, param);
 	}
