@@ -1,12 +1,3 @@
-"""Print the OpenRewrite recipe modules that have to be built from source, one artifactId:version per line, dependencies first.
-
-The starting point is every org.openrewrite.recipe dependency of rewrite-maven-plugin in the effective POMs given as arguments. From there it follows the dependencies in each module's official POM on the Code Genome Project. A module has to be built when its jar is missing from Maven Central and Code Genome refuses it, which Code Genome does for every module under the Moderne Source Available License, even for versions that are also on Maven Central.
-
-Credentials come from the CODEGENOME_USERNAME and CODEGENOME_TOKEN environment variables.
-
-With --resolution-file PATH as the first arguments, the result is stored in that file and reused, without any request, for as long as the plugin's dependencies stay the same.
-"""
-
 import os
 import subprocess
 import sys
@@ -80,7 +71,15 @@ def main():
         resolution_file = arguments[1]
         arguments = arguments[2:]
 
+    only_plugin_recipes = arguments[:1] == ["--plugin-recipes"]
+    if only_plugin_recipes:
+        arguments = arguments[1:]
+
     plugin_modules = sorted({recipe for effective_pom in arguments for recipe in plugin_recipes(effective_pom)})
+    if only_plugin_recipes:
+        for artifact_id, version in plugin_modules:
+            print(f"{artifact_id}:{version}")
+        return
 
     # A released version never changes, so the answer for the same plugin dependencies is reused instead of asking Maven Central and Code Genome again. Central answers HTTP 429 when every job of every build asks.
     header = "# " + " ".join(f"{artifact_id}:{version}" for artifact_id, version in plugin_modules)
