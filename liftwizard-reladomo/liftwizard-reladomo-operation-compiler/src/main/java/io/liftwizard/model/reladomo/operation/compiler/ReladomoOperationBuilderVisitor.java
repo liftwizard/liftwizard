@@ -100,11 +100,17 @@ public class ReladomoOperationBuilderVisitor<T>
 {
 	private final RelatedFinder<T> finder;
 	private final CommonTokenStream tokenStream;
+	private final ReladomoAttributeResolver attributeResolver;
 
-	public ReladomoOperationBuilderVisitor(RelatedFinder<T> finder, CommonTokenStream tokenStream)
+	public ReladomoOperationBuilderVisitor(
+		RelatedFinder<T> finder,
+		CommonTokenStream tokenStream,
+		ReladomoAttributeResolver attributeResolver
+	)
 	{
 		this.finder = Objects.requireNonNull(finder);
 		this.tokenStream = Objects.requireNonNull(tokenStream);
+		this.attributeResolver = Objects.requireNonNull(attributeResolver);
 	}
 
 	@Override
@@ -186,7 +192,7 @@ public class ReladomoOperationBuilderVisitor<T>
 		}
 
 		String notExistsOperationText = this.getContextString(ctx.notExistsOperation);
-		var compiler = new ReladomoOperationCompiler();
+		var compiler = new ReladomoOperationCompiler(this.attributeResolver);
 		return compiler.compile(relatedFinder, notExistsOperationText);
 	}
 
@@ -238,7 +244,7 @@ public class ReladomoOperationBuilderVisitor<T>
 
 	private Attribute getAttribute(AttributeContext attributeContext, String errorContext)
 	{
-		var attributeVisitor = new ReladomoAttributeVisitor(this.finder, errorContext);
+		var attributeVisitor = new ReladomoAttributeVisitor(this.finder, errorContext, this.attributeResolver);
 		return attributeContext.accept(attributeVisitor);
 	}
 

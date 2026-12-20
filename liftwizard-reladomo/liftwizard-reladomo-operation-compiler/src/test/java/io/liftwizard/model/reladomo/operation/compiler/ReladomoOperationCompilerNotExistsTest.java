@@ -95,4 +95,23 @@ class ReladomoOperationCompilerNotExistsTest
 
 		assertThat(actual).isEqualTo(expected);
 	}
+
+	@Test
+	void compilesAttributeFoundByResolver()
+	{
+		var compiler = new ReladomoOperationCompiler((finder, attributeName) ->
+			"itemName".equals(attributeName) ?
+				finder.getRelationshipFinderByName("items").getAttributeByName("name") :
+				finder.getAttributeByName(attributeName)
+		);
+
+		Operation actual = compiler.compile(
+			OwnerFinder.getFinderInstance(),
+			"this.itemName = \"a\" and this.name = \"b\""
+		);
+
+		assertThat(actual).isEqualTo(
+			OwnerFinder.all().and(OwnerFinder.items().name().eq("a")).and(OwnerFinder.name().eq("b"))
+		);
+	}
 }

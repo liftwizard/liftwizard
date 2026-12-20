@@ -16,6 +16,7 @@
 
 package io.liftwizard.model.reladomo.operation.compiler;
 
+import java.util.Objects;
 import java.util.regex.Pattern;
 
 import com.gs.fw.common.mithra.finder.Operation;
@@ -32,6 +33,18 @@ public class ReladomoOperationCompiler
 {
 	private static final Pattern NEWLINE_PATTERN = Pattern.compile("\\r?\\n");
 
+	private final ReladomoAttributeResolver attributeResolver;
+
+	public ReladomoOperationCompiler()
+	{
+		this(RelatedFinder::getAttributeByName);
+	}
+
+	public ReladomoOperationCompiler(ReladomoAttributeResolver attributeResolver)
+	{
+		this.attributeResolver = Objects.requireNonNull(attributeResolver);
+	}
+
 	public Operation compile(RelatedFinder<?> finder, String sourceCodeText)
 	{
 		String[] lines = NEWLINE_PATTERN.split(sourceCodeText);
@@ -46,7 +59,11 @@ public class ReladomoOperationCompiler
 		parser.removeErrorListeners();
 		parser.addErrorListener(errorListener);
 
-		ReladomoOperationVisitor<Operation> visitor = new ReladomoOperationBuilderVisitor<>(finder, tokenStream);
+		ReladomoOperationVisitor<Operation> visitor = new ReladomoOperationBuilderVisitor<>(
+			finder,
+			tokenStream,
+			this.attributeResolver
+		);
 
 		CompilationUnitContext compilationUnitContext = parser.compilationUnit();
 		return compilationUnitContext.accept(visitor);

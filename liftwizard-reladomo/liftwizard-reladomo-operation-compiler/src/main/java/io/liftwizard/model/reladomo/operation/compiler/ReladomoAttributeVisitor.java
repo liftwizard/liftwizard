@@ -46,11 +46,17 @@ public class ReladomoAttributeVisitor
 {
 	private final RelatedFinder finder;
 	private final String errorContext;
+	private final ReladomoAttributeResolver attributeResolver;
 
-	public ReladomoAttributeVisitor(RelatedFinder finder, String errorContext)
+	public ReladomoAttributeVisitor(
+		RelatedFinder finder,
+		String errorContext,
+		ReladomoAttributeResolver attributeResolver
+	)
 	{
 		this.finder = Objects.requireNonNull(finder);
 		this.errorContext = Objects.requireNonNull(errorContext);
+		this.attributeResolver = Objects.requireNonNull(attributeResolver);
 	}
 
 	@Override
@@ -243,7 +249,7 @@ public class ReladomoAttributeVisitor
 		}
 
 		String attributeName = ctx.attributeName().getText();
-		Attribute attribute = currentFinder.getAttributeByName(attributeName);
+		Attribute attribute = this.attributeResolver.getAttributeByName(currentFinder, attributeName);
 		if (attribute == null)
 		{
 			Attribute[] persistentAttributes = currentFinder
