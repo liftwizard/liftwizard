@@ -121,7 +121,7 @@ class IncrementingClockFactoryTest
 
 			int readCount = threadCount * readsPerThread;
 			// Compares sizes so that a failure does not print every instant
-			assertThat(distinctInstants.size()).isEqualTo(readCount);
+			assertThat(distinctInstants).size().isEqualTo(readCount);
 			assertThat(clock.instant()).isEqualTo(Instant.parse("2000-12-31T23:59:59Z").plusSeconds(readCount));
 		}
 		finally
