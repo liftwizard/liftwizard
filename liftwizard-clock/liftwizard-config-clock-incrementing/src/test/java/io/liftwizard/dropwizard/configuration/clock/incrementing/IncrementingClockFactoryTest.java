@@ -21,7 +21,14 @@ import java.time.Instant;
 import java.time.ZoneId;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.Callable;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import javax.validation.Validator;
 
@@ -73,6 +80,48 @@ class IncrementingClockFactoryTest
 		assertThat(clock.getZone()).isEqualTo(ZoneId.of("America/New_York"));
 		assertThat(clock.instant()).isEqualTo(Instant.parse("2000-12-31T23:59:59Z"));
 		assertThat(clock.instant()).isEqualTo(Instant.parse("2001-01-01T00:00:00Z"));
+	}
+
+	@Test
+	void incrementingClockReadFromManyThreads()
+		throws Exception
+	{
+		ClockFactory clockFactory = this.factory.build(new ResourceConfigurationSourceProvider(), "config-test.json5");
+		Clock clock = clockFactory.createClock();
+
+		var threadCount = 8;
+		var readsPerThread = 100_000;
+		var startLatch = new CountDownLatch(1);
+		Callable<List<Instant>> reader = () ->
+		{
+			startLatch.await();
+			return Stream.generate(clock::instant).limit(readsPerThread).toList();
+		};
+
+		ExecutorService executorService = Executors.newFixedThreadPool(threadCount);
+		try
+		{
+			List<Future<List<Instant>>> futures = Stream.generate(() -> executorService.submit(reader))
+				.limit(threadCount)
+				.toList();
+			startLatch.countDown();
+
+			Set<Instant> distinctInstants = ConcurrentHashMap.newKeySet();
+			for (Future<List<Instant>> future : futures)
+			{
+				distinctInstants.addAll(future.get());
+			}
+
+			int readCount = threadCount * readsPerThread;
+			int distinctCount = distinctInstants.size();
+			// Compares counts so that a failure does not print every instant
+			assertThat(distinctCount).isEqualTo(readCount);
+			assertThat(clock.instant()).isEqualTo(Instant.parse("2000-12-31T23:59:59Z").plusSeconds(readCount));
+		}
+		finally
+		{
+			executorService.shutdownNow();
+		}
 	}
 
 	@Test
