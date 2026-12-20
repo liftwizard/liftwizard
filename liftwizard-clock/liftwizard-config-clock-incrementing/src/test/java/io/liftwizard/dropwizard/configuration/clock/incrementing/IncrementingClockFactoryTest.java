@@ -19,8 +19,6 @@ package io.liftwizard.dropwizard.configuration.clock.incrementing;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneId;
-import java.util.ArrayList;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.Callable;
@@ -41,6 +39,10 @@ import io.dropwizard.jersey.validation.Validators;
 import io.liftwizard.dropwizard.configuration.clock.ClockFactory;
 import io.liftwizard.junit.extension.log.marker.LogMarkerTestExtension;
 import io.liftwizard.serialization.jackson.config.ObjectMapperConfig;
+import org.eclipse.collections.api.factory.Lists;
+import org.eclipse.collections.api.factory.Sets;
+import org.eclipse.collections.api.list.MutableList;
+import org.eclipse.collections.api.set.MutableSet;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
@@ -89,14 +91,14 @@ class IncrementingClockFactoryTest
 		ClockFactory clockFactory = this.factory.build(new ResourceConfigurationSourceProvider(), "config-test.json5");
 		Clock clock = clockFactory.createClock();
 
-		int threadCount = 8;
-		int readsPerThread = 100_000;
+		var threadCount = 8;
+		var readsPerThread = 100_000;
 		var startLatch = new CountDownLatch(1);
 		Callable<List<Instant>> reader = () ->
 		{
-			List<Instant> instants = new ArrayList<>(readsPerThread);
+			MutableList<Instant> instants = Lists.mutable.withInitialCapacity(readsPerThread);
 			startLatch.await();
-			for (int i = 0; i < readsPerThread; i++)
+			for (var i = 0; i < readsPerThread; i++)
 			{
 				instants.add(clock.instant());
 			}
@@ -106,14 +108,14 @@ class IncrementingClockFactoryTest
 		ExecutorService executorService = Executors.newFixedThreadPool(threadCount);
 		try
 		{
-			List<Future<List<Instant>>> futures = new ArrayList<>();
-			for (int i = 0; i < threadCount; i++)
+			MutableList<Future<List<Instant>>> futures = Lists.mutable.empty();
+			for (var i = 0; i < threadCount; i++)
 			{
 				futures.add(executorService.submit(reader));
 			}
 			startLatch.countDown();
 
-			Set<Instant> distinctInstants = new HashSet<>();
+			MutableSet<Instant> distinctInstants = Sets.mutable.empty();
 			for (Future<List<Instant>> future : futures)
 			{
 				distinctInstants.addAll(future.get());
@@ -121,7 +123,7 @@ class IncrementingClockFactoryTest
 
 			int readCount = threadCount * readsPerThread;
 			// Compares sizes so that a failure does not print every instant
-			assertThat(distinctInstants.size()).isEqualTo(readCount);
+			assertThat(distinctInstants).hasSize(readCount);
 			assertThat(clock.instant()).isEqualTo(Instant.parse("2000-12-31T23:59:59Z").plusSeconds(readCount));
 		}
 		finally
