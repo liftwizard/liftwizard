@@ -44,7 +44,7 @@ public final class IncrementingClock
 	}
 
 	@Override
-	public Clock withZone(ZoneId zone)
+	public synchronized Clock withZone(ZoneId zone)
 	{
 		if (zone.equals(this.zoneId))
 		{
@@ -56,13 +56,11 @@ public final class IncrementingClock
 	@Override
 	public long millis()
 	{
-		Instant result = this.instant;
-		this.instant = this.instant.plus(this.incrementAmount);
-		return result.toEpochMilli();
+		return this.instant().toEpochMilli();
 	}
 
 	@Override
-	public Instant instant()
+	public synchronized Instant instant()
 	{
 		Instant result = this.instant;
 		this.instant = this.instant.plus(this.incrementAmount);

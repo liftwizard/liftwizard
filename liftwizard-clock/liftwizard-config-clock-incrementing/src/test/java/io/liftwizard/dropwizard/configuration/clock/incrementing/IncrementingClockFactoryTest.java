@@ -19,8 +19,15 @@ package io.liftwizard.dropwizard.configuration.clock.incrementing;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneId;
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.Callable;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 import java.util.stream.Collectors;
 
 import javax.validation.Validator;
@@ -73,6 +80,54 @@ class IncrementingClockFactoryTest
 		assertThat(clock.getZone()).isEqualTo(ZoneId.of("America/New_York"));
 		assertThat(clock.instant()).isEqualTo(Instant.parse("2000-12-31T23:59:59Z"));
 		assertThat(clock.instant()).isEqualTo(Instant.parse("2001-01-01T00:00:00Z"));
+	}
+
+	@Test
+	void incrementingClockReadFromManyThreads()
+		throws Exception
+	{
+		ClockFactory clockFactory = this.factory.build(new ResourceConfigurationSourceProvider(), "config-test.json5");
+		Clock clock = clockFactory.createClock();
+
+		int threadCount = 8;
+		int readsPerThread = 100_000;
+		var startLatch = new CountDownLatch(1);
+		Callable<List<Instant>> reader = () ->
+		{
+			List<Instant> instants = new ArrayList<>(readsPerThread);
+			startLatch.await();
+			for (int i = 0; i < readsPerThread; i++)
+			{
+				instants.add(clock.instant());
+			}
+			return instants;
+		};
+
+		ExecutorService executorService = Executors.newFixedThreadPool(threadCount);
+		try
+		{
+			List<Future<List<Instant>>> futures = new ArrayList<>();
+			for (int i = 0; i < threadCount; i++)
+			{
+				futures.add(executorService.submit(reader));
+			}
+			startLatch.countDown();
+
+			Set<Instant> distinctInstants = new HashSet<>();
+			for (Future<List<Instant>> future : futures)
+			{
+				distinctInstants.addAll(future.get());
+			}
+
+			int readCount = threadCount * readsPerThread;
+			// Compares sizes so that a failure does not print every instant
+			assertThat(distinctInstants.size()).isEqualTo(readCount);
+			assertThat(clock.instant()).isEqualTo(Instant.parse("2000-12-31T23:59:59Z").plusSeconds(readCount));
+		}
+		finally
+		{
+			executorService.shutdownNow();
+		}
 	}
 
 	@Test
