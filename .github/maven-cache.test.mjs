@@ -149,7 +149,7 @@ test("push.yml's maven job warms up the Maven plugins of build-openrewrite-recip
 {
 	assert.match(
 		jobs("push.yml").get("maven"),
-		/\.github\/actions\/openrewrite-recipes\/build-openrewrite-recipes\.sh --list/,
+		/\.github\/actions\/openrewrite-recipes\/build-openrewrite-recipes\.sh --plugin-recipes/,
 	);
 });
 

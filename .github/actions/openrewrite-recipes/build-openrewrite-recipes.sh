@@ -2,14 +2,6 @@
 
 set -Eeuo pipefail
 
-# Build the source-available OpenRewrite recipe modules from their release tags and install them into ~/.m2. With --list, only print the modules and versions that it would build.
-#
-# Recipe releases newer than the last ones on Maven Central are only published to the Code Genome Project, and their jars are only downloadable with a Moderne subscription. Their POMs are downloadable with any Code Genome token, so each module is compiled against the dependency versions in its official POM and installed with that POM.
-#
-# The versions come from the rewrite-maven-plugin dependencies in the effective POM of the project in the working directory, so the POMs are the only place to bump them.
-#
-# Needs Java, Maven, Python, and mise on the PATH. Credentials come from CODEGENOME_USERNAME and CODEGENOME_TOKEN, or else from the codegenome server in ~/.m2/settings.xml.
-
 CODEGENOME_URL=https://artifacts.codegenomeproject.org/maven/org/openrewrite/recipe
 LOCAL_REPOSITORY="$HOME/.m2/repository/org/openrewrite/recipe"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -46,6 +38,11 @@ for profile in rewrite-maven-plugin rewrite-maven-plugin-dryRun rewrite-maven-pl
         -Doutput="$WORK_DIR/effective-pom-$profile.xml"
     effective_poms+=("$WORK_DIR/effective-pom-$profile.xml")
 done
+if [[ "${1:-}" == "--plugin-recipes" ]]; then
+    python3 -I "$SCRIPT_DIR/resolve-openrewrite-recipes.py" --plugin-recipes "${effective_poms[@]}"
+    exit 0
+fi
+
 resolved="$(python3 -I "$SCRIPT_DIR/resolve-openrewrite-recipes.py" --resolution-file "$RESOLUTION_FILE" "${effective_poms[@]}")"
 RECIPES=()
 if [[ -n "$resolved" ]]; then
@@ -57,7 +54,17 @@ if [[ "${1:-}" == "--list" ]]; then
     exit 0
 fi
 
-if [[ ${#RECIPES[@]} -eq 0 ]]; then
+missing=()
+for recipe in "${RECIPES[@]}"; do
+    module="${recipe%%:*}"
+    version="${recipe##*:}"
+    if [[ ! -f "$LOCAL_REPOSITORY/$module/$version/$module-$version.jar" ]]; then
+        missing+=("$recipe")
+    fi
+done
+
+if [[ ${#missing[@]} -eq 0 ]]; then
+    echo "Every recipe module is already installed"
     exit 0
 fi
 

@@ -48,12 +48,11 @@ jobs:
 
       - run: just mvn
 
-      # `just mvn` already covers the tests and the spotless, enforcer, dependency, javadoc, and checkstyle-semantics profiles. It turns on errorprone-strict, which only sets a flag, without errorprone, so the warm-up adds errorprone to download the Error Prone plugins. The other jobs run the openrewrite-recipes action with its recipes, whose script runs Maven plugins that this job skips with build-recipes: false, so the warm-up runs the script's --list too. The key hashes the action, so changing those plugins saves a fresh cache.
       - name: Warm up the plugins of the other pull request and merge queue jobs
         if: steps.maven-cache.outputs.cache-hit != 'true'
         run: |
           just mvn --target "verify artifact:check-buildplan checkstyle:check" --profiles="--activate-profiles errorprone,errorprone-patch,spotbugs-maven-plugin,jacoco-maven-plugin,checkstyle-formatting" -- --threads 2C -DskipTests -Dcheckstyle.failOnViolation=false
-          .github/actions/openrewrite-recipes/build-openrewrite-recipes.sh --list
+          .github/actions/openrewrite-recipes/build-openrewrite-recipes.sh --plugin-recipes
 
       # Remove any jars we may have created before actions/cache caches .m2
       - name: "Clean Maven cache"
