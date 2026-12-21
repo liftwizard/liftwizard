@@ -28,7 +28,7 @@ jobs:
           restore-keys: |
             maven-main-
 
-      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
@@ -97,7 +97,7 @@ jobs:
             codegenome-maven-rewrite-main-
             maven-main-
 
-      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
@@ -148,7 +148,7 @@ jobs:
           restore-keys: |
             maven-main-
 
-      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
@@ -199,7 +199,7 @@ jobs:
           restore-keys: |
             maven-main-
 
-      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
@@ -250,7 +250,7 @@ jobs:
           restore-keys: |
             maven-main-
 
-      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
@@ -301,7 +301,7 @@ jobs:
           restore-keys: |
             maven-main-
 
-      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
@@ -352,7 +352,7 @@ jobs:
           restore-keys: |
             maven-main-
 
-      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
@@ -408,7 +408,7 @@ jobs:
           restore-keys: |
             maven-main-
 
-      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
@@ -460,7 +460,7 @@ jobs:
         with:
           python-version: "3.x"
 
-      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         env:
           GITHUB_TOKEN: ${{ github.token }}
 
