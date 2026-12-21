@@ -16,17 +16,12 @@
 
 package io.liftwizard.rewrite.eclipse.collections.bestpractices;
 
-import java.util.List;
-
-import io.liftwizard.rewrite.eclipse.collections.EclipseCollectionsTemplateStubs;
 import org.openrewrite.ExecutionContext;
 import org.openrewrite.Preconditions;
 import org.openrewrite.Recipe;
 import org.openrewrite.TreeVisitor;
 import org.openrewrite.java.AddImport;
 import org.openrewrite.java.JavaIsoVisitor;
-import org.openrewrite.java.JavaParser;
-import org.openrewrite.java.JavaTemplate;
 import org.openrewrite.java.MethodMatcher;
 import org.openrewrite.java.search.UsesMethod;
 import org.openrewrite.java.tree.Expression;
@@ -45,8 +40,6 @@ import org.openrewrite.java.tree.J;
 public class ECDetectIfNoneToDetectWithIfNone
 	extends Recipe
 {
-	private static final List<String> STUBS = EclipseCollectionsTemplateStubs.richIterable();
-
 	private static final MethodMatcher DETECT_IF_NONE_MATCHER = new MethodMatcher(
 		"org.eclipse.collections.api.RichIterable detectIfNone(org.eclipse.collections.api.block.predicate.Predicate, org.eclipse.collections.api.block.function.Function0)",
 		true
@@ -98,7 +91,10 @@ public class ECDetectIfNoneToDetectWithIfNone
 				return mi;
 			}
 
-			GarbageFreeLambdaVisitor.Result result = GarbageFreeLambdaVisitor.detect(mi.getArguments().getFirst());
+			GarbageFreeLambdaVisitor.Result result = GarbageFreeLambdaVisitor.detect(
+				mi.getArguments().getFirst(),
+				this.getCursor()
+			);
 			if (result == null)
 			{
 				return mi;
@@ -106,33 +102,28 @@ public class ECDetectIfNoneToDetectWithIfNone
 
 			Expression defaultFunction = mi.getArguments().get(1);
 
-			String selectPlaceholder = "#{any(org.eclipse.collections.api.RichIterable<" + result.typeFqn() + ">)}";
 			String templateSource =
-				selectPlaceholder +
+				result.selectPlaceholder() +
 				".detectWithIfNone(" +
-				result.simpleName() +
+				result.qualifier() +
 				"::" +
 				result.methodName() +
 				", #{any()}, #{any()})";
 
-			JavaTemplate template = JavaTemplate.builder(templateSource)
-				.imports(result.typeFqn())
-				.contextSensitive()
-				.javaParser(JavaParser.fromJavaVersion().dependsOn(STUBS.toArray(String[]::new)))
-				.build();
-
-			if (!result.typeFqn().startsWith("java.lang."))
+			if (result.needsImport())
 			{
-				this.doAfterVisit(new AddImport<>(result.typeFqn(), null, false));
+				this.doAfterVisit(new AddImport<>(result.importFqn(), null, false));
 			}
 
-			J.MethodInvocation replacement = template.apply(
-				this.getCursor(),
-				mi.getCoordinates().replace(),
-				mi.getSelect(),
-				GarbageFreeLambdaVisitor.spaceBefore(result.capturedExpression()),
-				defaultFunction
-			);
+			J.MethodInvocation replacement = result
+				.template(templateSource)
+				.apply(
+					this.getCursor(),
+					mi.getCoordinates().replace(),
+					mi.getSelect(),
+					GarbageFreeLambdaVisitor.spaceBefore(result.capturedExpression()),
+					defaultFunction
+				);
 			return GarbageFreeLambdaVisitor.rename(
 				mi,
 				result.withTypedMemberReferences(replacement),
