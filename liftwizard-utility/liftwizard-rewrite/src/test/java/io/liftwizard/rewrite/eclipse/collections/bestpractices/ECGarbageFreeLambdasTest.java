@@ -20,6 +20,7 @@ import io.liftwizard.rewrite.eclipse.collections.AbstractEclipseCollectionsTest;
 import org.junit.jupiter.api.Test;
 import org.openrewrite.DocumentExample;
 import org.openrewrite.test.RecipeSpec;
+import org.openrewrite.test.TypeValidation;
 
 class ECGarbageFreeLambdasTest
 	extends AbstractEclipseCollectionsTest
@@ -35,12 +36,28 @@ class ECGarbageFreeLambdasTest
 	@DocumentExample
 	void replacePatterns()
 	{
-		this.rewriteRun(this.javaFixture("replacePatterns/01"), this.javaFixture("replacePatterns/02"));
+		this.rewriteRun(
+			this.javaFixture("replacePatterns/01"),
+			this.javaFixture("replacePatterns/02"),
+			this.javaFixture("replacePatterns/03")
+		);
 	}
 
 	@Test
 	void doNotReplaceInvalidPatterns()
 	{
-		this.rewriteRun(this.javaFixtureUnchanged("doNotReplaceInvalidPatterns/01"));
+		this.rewriteRun(
+			this.javaFixtureUnchanged("doNotReplaceInvalidPatterns/01"),
+			this.javaFixtureUnchanged("doNotReplaceInvalidPatterns/02")
+		);
+	}
+
+	@Test
+	void doNotReplaceUnknownMethods()
+	{
+		this.rewriteRun(
+			(spec) -> spec.typeValidationOptions(TypeValidation.none()),
+			this.javaFixtureUnchanged("doNotReplaceUnknownMethods/01")
+		);
 	}
 }

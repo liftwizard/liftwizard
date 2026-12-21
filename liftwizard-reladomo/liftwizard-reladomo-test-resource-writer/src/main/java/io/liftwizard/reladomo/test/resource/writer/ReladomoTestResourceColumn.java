@@ -98,8 +98,9 @@ public class ReladomoTestResourceColumn
 
 			String paddedHeader = ReladomoTestResourceColumn.padRight(attributeName, maxLength);
 
-			ImmutableList<String> paddedValueStrings = unpaddedValueStrings.collect((each) ->
-				ReladomoTestResourceColumn.padRight(each, maxLength)
+			ImmutableList<String> paddedValueStrings = unpaddedValueStrings.collectWith(
+				ReladomoTestResourceColumn::padRight,
+				maxLength
 			);
 			this.frozen = new FrozenReladomoTestResourceColumn(paddedHeader, paddedValueStrings);
 		}
@@ -134,8 +135,9 @@ public class ReladomoTestResourceColumn
 
 			String paddedHeader = ReladomoTestResourceColumn.padRight(attributeName, maxLength);
 
-			ImmutableList<String> paddedValueStrings = unpaddedValueStrings.collect((each) ->
-				ReladomoTestResourceColumn.padRight(each, maxLength)
+			ImmutableList<String> paddedValueStrings = unpaddedValueStrings.collectWith(
+				ReladomoTestResourceColumn::padRight,
+				maxLength
 			);
 			this.frozen = new FrozenReladomoTestResourceColumn(paddedHeader, paddedValueStrings);
 		}
@@ -150,8 +152,9 @@ public class ReladomoTestResourceColumn
 
 			String paddedHeader = ReladomoTestResourceColumn.padRight(attributeName, maxLength);
 
-			ImmutableList<String> paddedValueStrings = unpaddedValueStrings.collect((each) ->
-				ReladomoTestResourceColumn.padRight(each, maxLength)
+			ImmutableList<String> paddedValueStrings = unpaddedValueStrings.collectWith(
+				ReladomoTestResourceColumn::padRight,
+				maxLength
 			);
 			this.frozen = new FrozenReladomoTestResourceColumn(paddedHeader, paddedValueStrings);
 		}
@@ -171,8 +174,9 @@ public class ReladomoTestResourceColumn
 		int maxLength = Math.max(attributeName.length(), maxValueLength);
 
 		String paddedHeader = ReladomoTestResourceColumn.padRight(attributeName, maxLength);
-		ImmutableList<String> paddedValueStrings = unpaddedValueStrings.collect((each) ->
-			ReladomoTestResourceColumn.padLeft(each, maxLength)
+		ImmutableList<String> paddedValueStrings = unpaddedValueStrings.collectWith(
+			ReladomoTestResourceColumn::padLeft,
+			maxLength
 		);
 		this.frozen = new FrozenReladomoTestResourceColumn(paddedHeader, paddedValueStrings);
 	}
