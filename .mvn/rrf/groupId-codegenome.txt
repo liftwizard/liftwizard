@@ -4,3 +4,4 @@ org.openrewrite.maven
 org.openrewrite.meta
 org.openrewrite.tools
 io.moderne
+org.jetbrains.kotlin
