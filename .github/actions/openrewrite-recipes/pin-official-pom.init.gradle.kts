@@ -8,6 +8,10 @@ val subscriptionOnly = setOf("rewrite-javascript", "rewrite-csharp", "rewrite-sc
 val subscriptionOnlyVersion = "8.90.4"
 
 allprojects {
+    if (gradle.parent != null) {
+        return@allprojects
+    }
+
     val officialPom = File(findProperty("officialPom") as String)
     val document = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(officialPom)
     val pins = mutableMapOf<String, String>()
@@ -37,7 +41,7 @@ allprojects {
             val pinned = pins["${requested.group}:${requested.name}"]
             if (pinned != null) {
                 useVersion(pinned)
-            } else if (requested.group == "org.openrewrite" && rewriteBomVersion != null) {
+            } else if (requested.group == "org.openrewrite" && requested.name != "rewrite-templating" && rewriteBomVersion != null) {
                 useVersion(rewriteBomVersion!!)
             }
         }
