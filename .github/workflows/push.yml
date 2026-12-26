@@ -54,6 +54,11 @@ jobs:
           just mvn --target "verify artifact:check-buildplan checkstyle:check" --profiles="--activate-profiles errorprone,errorprone-patch,spotbugs-maven-plugin,jacoco-maven-plugin,checkstyle-formatting" -- --threads 2C -DskipTests -Dcheckstyle.failOnViolation=false
           .github/actions/openrewrite-recipes/build-openrewrite-recipes.sh --plugin-recipes
 
+      # Loads the plugins of the deploy-github-pages job in docs.yml.
+      - name: Warm up the plugins of the docs job
+        if: steps.maven-cache.outputs.cache-hit != 'true'
+        run: mvn package --projects docs --also-make --activate-profiles 'znai-maven-plugin' -DskipTests
+
       # Remove any jars we may have created before actions/cache caches .m2
       - name: "Clean Maven cache"
         run: rm -rf ~/.m2/repository/${{ env.GROUP_ID }}
