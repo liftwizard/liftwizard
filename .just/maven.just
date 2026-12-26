@@ -96,9 +96,12 @@ dependency MVN=default_mvn: (mvn MVN "verify" "--activate-profiles maven-depende
 [arg("MVN", long="mvn", help="Maven binary to use")]
 javadoc MVN=default_mvn: (mvn MVN "verify" "--activate-profiles maven-javadoc-plugin" skip_tests_flags)
 
+# Every module's tests append to this one file, so each module's report also counts code tested from other modules
+jacoco_data_file := justfile_directory() + "/target/jacoco.exec"
+
 # `mvn` with jacoco plugin for code coverage
 [arg("MVN", long="mvn", help="Maven binary to use")]
-coverage MVN=default_mvn: (mvn MVN "verify" "--activate-profiles jacoco-maven-plugin" default_flags)
+coverage MVN=default_mvn: (mvn MVN "verify" "--activate-profiles jacoco-maven-plugin" (default_flags + " -Djacoco.destFile=" + jacoco_data_file)) (mvn MVN "verify" "--activate-profiles jacoco-maven-plugin" (skip_tests_flags + " -Djacoco.dataFile=" + jacoco_data_file))
 
 # `mvn` with errorprone
 [arg("MVN", long="mvn", help="Maven binary to use")]
