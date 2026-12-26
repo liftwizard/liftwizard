@@ -1051,6 +1051,9 @@
                                     <formats>
                                         <format>XML</format>
                                     </formats>
+                                    <excludes>
+                                        <exclude>**/*.jar</exclude>
+                                    </excludes>
                                 </configuration>
                             </execution>
                         </executions>
