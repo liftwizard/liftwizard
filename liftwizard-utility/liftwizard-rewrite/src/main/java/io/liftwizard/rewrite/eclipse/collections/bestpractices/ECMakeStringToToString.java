@@ -61,8 +61,6 @@ public class ECMakeStringToToString
 
 	private static final String RICH_ITERABLE = "org.eclipse.collections.api.RichIterable";
 
-	private static final MethodMatcher RICH_ITERABLE_METHOD_MATCHER = new MethodMatcher(RICH_ITERABLE + " *(..)", true);
-
 	private static final Set<String> METHODS_WITH_MATCHING_TO_STRING = Set.of(
 		"keysView",
 		"valuesView",
@@ -160,7 +158,7 @@ public class ECMakeStringToToString
 			return (
 				select instanceof J.MethodInvocation invocation &&
 				TypeUtils.isOfClassType(invocation.getType(), RICH_ITERABLE) &&
-				RICH_ITERABLE_METHOD_MATCHER.matches(invocation) &&
+				TypeUtils.isAssignableTo(RICH_ITERABLE, invocation.getMethodType().getDeclaringType()) &&
 				METHODS_WITH_MATCHING_TO_STRING.contains(invocation.getSimpleName())
 			);
 		}
