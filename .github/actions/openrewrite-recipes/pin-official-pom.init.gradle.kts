@@ -12,6 +12,13 @@ allprojects {
         return@allprojects
     }
 
+    // ~/.m2 may hold a dependency without the classifier jar a recipe needs, and Gradle does not look for the missing jar in other repositories. Only the OpenRewrite modules have to come from ~/.m2.
+    repositories.withType<MavenArtifactRepository>().configureEach {
+        if (url.scheme == "file") {
+            content { includeGroupAndSubgroups("org.openrewrite") }
+        }
+    }
+
     val officialPom = File(findProperty("officialPom") as String)
     val document = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(officialPom)
     val pins = mutableMapOf<String, String>()
