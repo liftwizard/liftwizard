@@ -48,7 +48,7 @@ class Dropwizard3SwitchToLiftwizardSmoketurnerGraphQLTest
 						<modelVersion>4.0.0</modelVersion>
 						<groupId>com.example</groupId>
 						<artifactId>example</artifactId>
-						<version>1.0.0</version>
+						<version>2.1.54</version>
 						<dependencies>
 							<dependency>
 								<groupId>com.smoketurner.dropwizard</groupId>
@@ -75,7 +75,7 @@ class Dropwizard3SwitchToLiftwizardSmoketurnerGraphQLTest
 						<modelVersion>4.0.0</modelVersion>
 						<groupId>com.example</groupId>
 						<artifactId>example</artifactId>
-						<version>1.0.0</version>
+						<version>2.1.54</version>
 						<dependencies>
 							<dependency>
 								<groupId>io.liftwizard</groupId>
@@ -100,7 +100,7 @@ class Dropwizard3SwitchToLiftwizardSmoketurnerGraphQLTest
 						<modelVersion>4.0.0</modelVersion>
 						<groupId>com.example</groupId>
 						<artifactId>example</artifactId>
-						<version>1.0.0</version>
+						<version>2.1.54</version>
 						<dependencies>
 							<dependency>
 								<groupId>com.smoketurner.dropwizard</groupId>
@@ -116,7 +116,7 @@ class Dropwizard3SwitchToLiftwizardSmoketurnerGraphQLTest
 						<modelVersion>4.0.0</modelVersion>
 						<groupId>com.example</groupId>
 						<artifactId>example</artifactId>
-						<version>1.0.0</version>
+						<version>2.1.54</version>
 						<dependencies>
 							<dependency>
 								<groupId>io.liftwizard</groupId>
