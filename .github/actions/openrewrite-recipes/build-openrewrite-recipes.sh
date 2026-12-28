@@ -7,7 +7,7 @@ LOCAL_REPOSITORY="$HOME/.m2/repository/org/openrewrite/recipe"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # Relative to the working directory rather than this script, because other repositories run it from the action's checkout.
 WORK_DIR="$PWD/target/openrewrite-recipes"
-# The action points this at a directory it caches, so that most jobs resolve the recipe modules without asking Maven Central.
+# The action points this at a directory it caches, so that most jobs resolve the recipe modules without asking Code Genome.
 RESOLUTION_FILE="${OPENREWRITE_RECIPE_RESOLUTION_FILE:-$WORK_DIR/recipe-resolution.txt}"
 
 if [[ -z "${CODEGENOME_USERNAME:-}" || -z "${CODEGENOME_TOKEN:-}" ]]; then

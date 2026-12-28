@@ -7,6 +7,16 @@ const script = readFileSync(
 	new URL("./actions/openrewrite-recipes/build-openrewrite-recipes.sh", import.meta.url),
 	"utf8",
 );
+const resolver = readFileSync(
+	new URL("./actions/openrewrite-recipes/resolve-openrewrite-recipes.py", import.meta.url),
+	"utf8",
+);
+
+// Every job that misses the cached resolution asks about every recipe module, and Central answers HTTP 429.
+test("resolve-openrewrite-recipes.py asks only Code Genome which recipe modules to build", () =>
+{
+	assert.doesNotMatch(resolver, /repo\.maven\.apache\.org/);
+});
 
 // Every job of every build computes the key. When that asked Maven Central about each recipe module, Central answered HTTP 429.
 test("the openrewrite-recipes action computes its cache key from the plugin's own dependencies, without resolving them", () =>
@@ -25,7 +35,7 @@ test("the openrewrite-recipes action fails the key step when listing the plugin'
 	assert.doesNotMatch(action, /\{ "\$GITHUB_ACTION_PATH\/build-openrewrite-recipes\.sh"/);
 });
 
-// `just rewrite-dry-run` runs build-openrewrite-recipes.sh again in a later step. Without the cached resolution file in the job's environment, that run asks Maven Central about every recipe module, and Central answers HTTP 429.
+// `just rewrite-dry-run` runs build-openrewrite-recipes.sh again in a later step. Without the cached resolution file in the job's environment, that run asks Code Genome about every recipe module again.
 test("the openrewrite-recipes action shares its cached resolution file with every later step of the job", () =>
 {
 	assert.match(
@@ -35,7 +45,7 @@ test("the openrewrite-recipes action shares its cached resolution file with ever
 	assert.doesNotMatch(action, /^\s+OPENREWRITE_RECIPE_RESOLUTION_FILE:/m);
 });
 
-// A change to this action's files changes the recipes cache key, and every job that misses that cache resolves the recipe modules at once. The resolution gets its own cache, keyed by the POMs alone, so that those jobs restore it instead of asking Maven Central, which answers HTTP 429.
+// A change to this action's files changes the recipes cache key, and every job that misses that cache resolves the recipe modules at once. The resolution gets its own cache, keyed by the POMs alone, so that those jobs restore it instead of asking Code Genome.
 test("the openrewrite-recipes action caches its resolution file apart from the recipes", () =>
 {
 	assert.match(

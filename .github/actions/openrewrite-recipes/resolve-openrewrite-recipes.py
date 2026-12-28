@@ -3,7 +3,6 @@ import subprocess
 import sys
 import xml.etree.ElementTree as ElementTree
 
-CENTRAL_URL = "https://repo.maven.apache.org/maven2/org/openrewrite/recipe"
 CODEGENOME_URL = "https://artifacts.codegenomeproject.org/maven/org/openrewrite/recipe"
 NAMESPACE = {"m": "http://maven.apache.org/POM/4.0.0"}
 
@@ -15,13 +14,6 @@ def curl(*arguments):
     if result.returncode != 0:
         sys.exit(f"curl {' '.join(arguments)} failed with exit code {result.returncode}: {result.stderr.strip()}")
     return result.stdout
-
-
-def on_central(artifact_id, version):
-    status = subprocess.run(["curl", "--silent", "--show-error", "--head", "--output", "/dev/null", "--write-out", "%{http_code}", f"{CENTRAL_URL}/{artifact_id}/{version}/{artifact_id}-{version}.jar"], capture_output=True, text=True, check=True).stdout
-    if status not in ("200", "404"):
-        sys.exit(f"Unexpected HTTP {status} from Maven Central for {artifact_id}:{version}")
-    return status == "200"
 
 
 def refused_by_codegenome(base, artifact_id, version):
@@ -81,7 +73,7 @@ def main():
             print(f"{artifact_id}:{version}")
         return
 
-    # A released version never changes, so the answer for the same plugin dependencies is reused instead of asking Maven Central and Code Genome again. Central answers HTTP 429 when every job of every build asks.
+    # A released version never changes, so the answer for the same plugin dependencies is reused instead of asking Code Genome again.
     header = "# " + " ".join(f"{artifact_id}:{version}" for artifact_id, version in plugin_modules)
     resolution = read_resolution(resolution_file, header)
     if resolution is not None:
@@ -101,7 +93,7 @@ def main():
         pom = ElementTree.fromstring(curl("--fail", "--location", f"{base}.pom"))
         for dependency in recipe_dependencies(pom):
             visit(dependency)
-        if not on_central(artifact_id, version) and refused_by_codegenome(base, artifact_id, version):
+        if refused_by_codegenome(base, artifact_id, version):
             ordered.append(module)
 
     for module in plugin_modules:
