@@ -108,8 +108,8 @@ jobs:
 
       - name: Configure Git
         run: |
-          git config --global user.name "GitHub Actions"
-          git config --global user.email "github-actions@github.com"
+          git config --global user.name "Craig P. Motlin"
+          git config --global user.email "244258+motlin@users.noreply.github.com"
 
       - name: Run rewrite-maven-plugin and commit changes
         run: |
@@ -159,8 +159,8 @@ jobs:
 
       - name: Configure Git
         run: |
-          git config --global user.name "GitHub Actions"
-          git config --global user.email "github-actions@github.com"
+          git config --global user.name "Craig P. Motlin"
+          git config --global user.email "244258+motlin@users.noreply.github.com"
 
       - name: Run Spotless Apply for POM
         run: |
@@ -210,8 +210,8 @@ jobs:
 
       - name: Configure Git
         run: |
-          git config --global user.name "GitHub Actions"
-          git config --global user.email "github-actions@github.com"
+          git config --global user.name "Craig P. Motlin"
+          git config --global user.email "244258+motlin@users.noreply.github.com"
 
       - name: Run Spotless Apply for Formats
         run: |
@@ -261,8 +261,8 @@ jobs:
 
       - name: Configure Git
         run: |
-          git config --global user.name "GitHub Actions"
-          git config --global user.email "github-actions@github.com"
+          git config --global user.name "Craig P. Motlin"
+          git config --global user.email "244258+motlin@users.noreply.github.com"
 
       - name: Run Spotless Apply for Java
         run: |
@@ -312,8 +312,8 @@ jobs:
 
       - name: Configure Git
         run: |
-          git config --global user.name "GitHub Actions"
-          git config --global user.email "github-actions@github.com"
+          git config --global user.name "Craig P. Motlin"
+          git config --global user.email "244258+motlin@users.noreply.github.com"
 
       - name: Run Spotless Apply for Java Cleanthat
         run: |
@@ -363,8 +363,8 @@ jobs:
 
       - name: Configure Git
         run: |
-          git config --global user.name "GitHub Actions"
-          git config --global user.email "github-actions@github.com"
+          git config --global user.name "Craig P. Motlin"
+          git config --global user.email "244258+motlin@users.noreply.github.com"
 
       - name: Run Error Prone
         run: |
@@ -419,8 +419,8 @@ jobs:
 
       - name: Configure Git
         run: |
-          git config --global user.name "GitHub Actions"
-          git config --global user.email "github-actions@github.com"
+          git config --global user.name "Craig P. Motlin"
+          git config --global user.email "244258+motlin@users.noreply.github.com"
 
       - name: Run Maven with LIFTWIZARD_FILE_MATCH_RULE_RERECORD=true
         env:
@@ -466,8 +466,8 @@ jobs:
 
       - name: Configure Git
         run: |
-          git config --global user.name "GitHub Actions"
-          git config --global user.email "github-actions@github.com"
+          git config --global user.name "Craig P. Motlin"
+          git config --global user.email "244258+motlin@users.noreply.github.com"
 
       - name: Run pre-commit
         run: |
