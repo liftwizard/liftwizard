@@ -38,8 +38,8 @@ jobs:
 
       - name: Configure Git
         run: |
-          git config user.email "actions@github.com"
-          git config user.name "GitHub Actions"
+          git config user.email "244258+motlin@users.noreply.github.com"
+          git config user.name "Craig P. Motlin"
 
       - name: Prepare Release
         run: |

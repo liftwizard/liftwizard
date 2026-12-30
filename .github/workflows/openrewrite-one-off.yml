@@ -51,8 +51,8 @@ jobs:
         if: steps.check_changes.outputs.has_changes == 'true'
         run: |
           BRANCH_NAME="openrewrite-fixes-$(date +%Y-%m-%d)"
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "Craig P. Motlin"
+          git config user.email "244258+motlin@users.noreply.github.com"
           git checkout -b "$BRANCH_NAME"
           git add .
           git commit -m "Apply OpenRewrite one-off recipes."

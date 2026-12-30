@@ -48,8 +48,8 @@ jobs:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           BUMPS: ${{ steps.bump.outputs.bumps }}
         run: |
-          git config user.name "liftwizard-bot[bot]"
-          git config user.email "liftwizard-bot[bot]@users.noreply.github.com"
+          git config user.name "Craig P. Motlin"
+          git config user.email "244258+motlin@users.noreply.github.com"
           git switch --create "$BRANCH"
           git add --update -- '*pom.xml'
           git commit --message "Bump the OpenRewrite modules to their latest releases on the Code Genome Project." --message "$BUMPS"
