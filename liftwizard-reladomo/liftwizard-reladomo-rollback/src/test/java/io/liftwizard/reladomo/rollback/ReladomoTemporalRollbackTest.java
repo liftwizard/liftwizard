@@ -21,8 +21,8 @@ import java.time.Instant;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 
-import com.example.helloworld.core.Person;
-import com.example.helloworld.core.PersonFinder;
+import com.example.helloworld.core.generated.Person;
+import com.example.helloworld.core.generated.PersonFinder;
 import com.gs.fw.common.mithra.MithraList;
 import com.gs.fw.common.mithra.MithraManagerProvider;
 import io.liftwizard.junit.extension.log.marker.LogMarkerTestExtension;

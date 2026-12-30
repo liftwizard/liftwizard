@@ -20,21 +20,21 @@ import java.util.Objects;
 
 import com.gs.fw.common.mithra.attribute.StringAttribute;
 import com.gs.fw.common.mithra.finder.Operation;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.OperatorContainsContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.OperatorEndsWithContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.OperatorEqContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.OperatorGreaterThanContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.OperatorGreaterThanEqualsContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.OperatorLessThanContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.OperatorLessThanEqualsContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.OperatorNotContainsContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.OperatorNotEndsWithContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.OperatorNotEqContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.OperatorNotStartsWithContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.OperatorStartsWithContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.OperatorWildCardEqualsContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.OperatorWildCardNotEqualsContext;
 import io.liftwizard.model.reladomo.operation.compiler.operator.binary.AbstractBinaryOperatorVisitor;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.OperatorContainsContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.OperatorEndsWithContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.OperatorEqContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.OperatorGreaterThanContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.OperatorGreaterThanEqualsContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.OperatorLessThanContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.OperatorLessThanEqualsContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.OperatorNotContainsContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.OperatorNotEndsWithContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.OperatorNotEqContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.OperatorNotStartsWithContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.OperatorStartsWithContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.OperatorWildCardEqualsContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.OperatorWildCardNotEqualsContext;
 
 public class StringBinaryOperatorVisitor
 	extends AbstractBinaryOperatorVisitor

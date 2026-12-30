@@ -22,13 +22,13 @@ import java.util.Objects;
 
 import com.gs.fw.common.mithra.attribute.DateAttribute;
 import com.gs.fw.common.mithra.finder.Operation;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.OperatorEqContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.OperatorGreaterThanContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.OperatorGreaterThanEqualsContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.OperatorLessThanContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.OperatorLessThanEqualsContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.OperatorNotEqContext;
 import io.liftwizard.model.reladomo.operation.compiler.operator.binary.AbstractBinaryOperatorVisitor;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.OperatorEqContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.OperatorGreaterThanContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.OperatorGreaterThanEqualsContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.OperatorLessThanContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.OperatorLessThanEqualsContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.OperatorNotEqContext;
 
 public class LocalDateBinaryOperatorVisitor
 	extends AbstractBinaryOperatorVisitor

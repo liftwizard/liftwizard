@@ -1,4 +1,4 @@
-package com.example.helloworld.core;
+package com.example.helloworld.core.generated;
 
 import java.sql.Timestamp;
 

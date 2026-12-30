@@ -4,7 +4,7 @@
         xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/goldmansachs/reladomo/master/reladomogen/src/main/xsd/mithraobject.xsd"
         initializePrimitivesToNull="true"
         objectType="transactional">
-    <PackageName>com.example.helloworld.core</PackageName>
+    <PackageName>com.example.helloworld.core.generated</PackageName>
     <ClassName>Person</ClassName>
     <DefaultTable>PERSON</DefaultTable>
 

@@ -27,8 +27,8 @@ import java.util.Set;
 
 import com.gs.fw.common.mithra.finder.Operation;
 import io.liftwizard.junit.extension.log.marker.LogMarkerTestExtension;
-import io.liftwizard.reladomo.graphql.operation.model.ItemFinder;
-import io.liftwizard.reladomo.graphql.operation.model.TemporalItemFinder;
+import io.liftwizard.reladomo.graphql.operation.model.generated.ItemFinder;
+import io.liftwizard.reladomo.graphql.operation.model.generated.TemporalItemFinder;
 import io.liftwizard.reladomo.test.extension.ReladomoInitializeExtension;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;

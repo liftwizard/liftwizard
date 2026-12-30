@@ -23,8 +23,8 @@ import java.sql.Statement;
 import java.time.Instant;
 import java.time.LocalDateTime;
 
-import com.example.helloworld.core.Person;
-import com.example.helloworld.core.PersonFinder;
+import com.example.helloworld.core.generated.Person;
+import com.example.helloworld.core.generated.PersonFinder;
 import com.gs.fw.common.mithra.MithraList;
 import io.liftwizard.reladomo.connectionmanager.h2.memory.H2InMemoryConnectionManager;
 import io.liftwizard.reladomo.test.extension.ExecuteSqlExtension;
@@ -61,7 +61,7 @@ class CsvTestDataExtensionTest
 	@RegisterExtension
 	@Order(4)
 	final CsvTestDataExtension csvTestDataExtension = new CsvTestDataExtension(
-		"test-data/com.example.helloworld.core.Person.csv"
+		"test-data/com.example.helloworld.core.generated.Person.csv"
 	);
 
 	@Test

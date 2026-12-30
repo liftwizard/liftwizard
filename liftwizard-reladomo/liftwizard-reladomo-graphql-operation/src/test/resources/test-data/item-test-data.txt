@@ -1,4 +1,4 @@
-class io.liftwizard.reladomo.graphql.operation.model.Item
+class io.liftwizard.reladomo.graphql.operation.model.generated.Item
 id, name    , createdOn   , updatedAt
 1 , "Abcdef", "2024-01-01", "2024-01-01 10:00:00.000"
 2 , "xbcz"  , "2024-02-15", "2024-02-15 12:30:00.000"

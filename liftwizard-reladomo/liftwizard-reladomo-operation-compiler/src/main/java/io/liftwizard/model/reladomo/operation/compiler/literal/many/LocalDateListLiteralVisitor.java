@@ -19,10 +19,10 @@ package io.liftwizard.model.reladomo.operation.compiler.literal.many;
 import java.time.LocalDate;
 
 import com.gs.fw.common.mithra.finder.RelatedFinder;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.StringListLiteralContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.StringLiteralContext;
 import io.liftwizard.model.reladomo.operation.compiler.literal.AbstractLiteralVisitor;
 import io.liftwizard.model.reladomo.operation.compiler.literal.one.LocalDateLiteralVisitor;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.StringListLiteralContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.StringLiteralContext;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.impl.list.mutable.ListAdapter;
 

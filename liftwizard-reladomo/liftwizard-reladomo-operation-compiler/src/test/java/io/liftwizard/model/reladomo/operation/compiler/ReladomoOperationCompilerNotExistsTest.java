@@ -18,8 +18,8 @@ package io.liftwizard.model.reladomo.operation.compiler;
 
 import com.gs.fw.common.mithra.finder.Operation;
 import io.liftwizard.junit.extension.log.marker.LogMarkerTestExtension;
-import io.liftwizard.model.reladomo.operation.compiler.model.ItemFinder;
-import io.liftwizard.model.reladomo.operation.compiler.model.OwnerFinder;
+import io.liftwizard.model.reladomo.operation.compiler.model.generated.ItemFinder;
+import io.liftwizard.model.reladomo.operation.compiler.model.generated.OwnerFinder;
 import io.liftwizard.reladomo.test.extension.ReladomoInitializeExtension;
 import org.eclipse.collections.api.factory.Maps;
 import org.eclipse.collections.api.factory.Sets;

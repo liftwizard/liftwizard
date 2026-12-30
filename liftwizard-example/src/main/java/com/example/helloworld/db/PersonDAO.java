@@ -2,9 +2,9 @@ package com.example.helloworld.db;
 
 import java.util.Optional;
 
-import com.example.helloworld.core.Person;
-import com.example.helloworld.core.PersonFinder;
-import com.example.helloworld.core.PersonList;
+import com.example.helloworld.core.generated.Person;
+import com.example.helloworld.core.generated.PersonFinder;
+import com.example.helloworld.core.generated.PersonList;
 import com.gs.fw.common.mithra.MithraManagerProvider;
 
 public class PersonDAO

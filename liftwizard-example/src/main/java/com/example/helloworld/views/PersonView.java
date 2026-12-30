@@ -1,6 +1,6 @@
 package com.example.helloworld.views;
 
-import com.example.helloworld.core.Person;
+import com.example.helloworld.core.generated.Person;
 import io.dropwizard.views.View;
 
 public class PersonView

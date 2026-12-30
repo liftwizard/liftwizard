@@ -17,8 +17,8 @@
 package io.liftwizard.model.reladomo.operation.compiler.literal.one;
 
 import com.gs.fw.common.mithra.finder.RelatedFinder;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.StringLiteralContext;
 import io.liftwizard.model.reladomo.operation.compiler.literal.AbstractLiteralVisitor;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.StringLiteralContext;
 import org.apache.commons.text.StringEscapeUtils;
 
 public class StringLiteralVisitor

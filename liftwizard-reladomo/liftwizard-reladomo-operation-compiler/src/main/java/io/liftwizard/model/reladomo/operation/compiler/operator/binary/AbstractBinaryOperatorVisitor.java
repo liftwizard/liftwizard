@@ -17,7 +17,7 @@
 package io.liftwizard.model.reladomo.operation.compiler.operator.binary;
 
 import com.gs.fw.common.mithra.finder.Operation;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.BinaryOperatorContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.BinaryOperatorContext;
 import io.liftwizard.model.reladomo.operation.visitor.ReladomoOperationThrowingVisitor;
 
 public abstract class AbstractBinaryOperatorVisitor

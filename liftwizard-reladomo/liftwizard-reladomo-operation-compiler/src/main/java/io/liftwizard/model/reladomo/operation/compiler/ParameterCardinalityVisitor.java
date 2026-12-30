@@ -16,24 +16,24 @@
 
 package io.liftwizard.model.reladomo.operation.compiler;
 
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.BinaryOperatorContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.OperatorContainsContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.OperatorEndsWithContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.OperatorEqContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.OperatorGreaterThanContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.OperatorGreaterThanEqualsContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.OperatorInContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.OperatorLessThanContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.OperatorLessThanEqualsContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.OperatorNotContainsContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.OperatorNotEndsWithContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.OperatorNotEqContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.OperatorNotInContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.OperatorNotStartsWithContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.OperatorStartsWithContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.OperatorWildCardEqualsContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.OperatorWildCardInContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.OperatorWildCardNotEqualsContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.BinaryOperatorContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.OperatorContainsContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.OperatorEndsWithContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.OperatorEqContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.OperatorGreaterThanContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.OperatorGreaterThanEqualsContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.OperatorInContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.OperatorLessThanContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.OperatorLessThanEqualsContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.OperatorNotContainsContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.OperatorNotEndsWithContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.OperatorNotEqContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.OperatorNotInContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.OperatorNotStartsWithContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.OperatorStartsWithContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.OperatorWildCardEqualsContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.OperatorWildCardInContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.OperatorWildCardNotEqualsContext;
 import io.liftwizard.model.reladomo.operation.visitor.ReladomoOperationThrowingVisitor;
 
 public class ParameterCardinalityVisitor

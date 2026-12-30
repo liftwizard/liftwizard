@@ -8,7 +8,7 @@ import javax.ws.rs.Path;
 import javax.ws.rs.Produces;
 import javax.ws.rs.core.MediaType;
 
-import com.example.helloworld.core.Person;
+import com.example.helloworld.core.generated.Person;
 import com.example.helloworld.db.PersonDAO;
 import com.example.helloworld.dto.PersonDTO;
 import io.dropwizard.hibernate.UnitOfWork;

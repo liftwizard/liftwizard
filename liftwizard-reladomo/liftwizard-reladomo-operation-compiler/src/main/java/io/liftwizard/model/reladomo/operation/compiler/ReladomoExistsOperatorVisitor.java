@@ -20,9 +20,9 @@ import java.util.Objects;
 
 import com.gs.fw.common.mithra.finder.AbstractRelatedFinder;
 import com.gs.fw.common.mithra.finder.Operation;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.ExistsOperatorContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.OperatorExistsContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.OperatorNotExistsContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.ExistsOperatorContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.OperatorExistsContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.OperatorNotExistsContext;
 import io.liftwizard.model.reladomo.operation.visitor.ReladomoOperationThrowingVisitor;
 
 public class ReladomoExistsOperatorVisitor

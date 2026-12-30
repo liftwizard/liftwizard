@@ -17,9 +17,9 @@
 package io.liftwizard.model.reladomo.operation.compiler.literal.one;
 
 import com.gs.fw.common.mithra.finder.RelatedFinder;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.FloatingPointLiteralContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.IntegerLiteralContext;
 import io.liftwizard.model.reladomo.operation.compiler.literal.AbstractLiteralVisitor;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.FloatingPointLiteralContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.IntegerLiteralContext;
 
 public class DoubleLiteralVisitor
 	extends AbstractLiteralVisitor<Double>

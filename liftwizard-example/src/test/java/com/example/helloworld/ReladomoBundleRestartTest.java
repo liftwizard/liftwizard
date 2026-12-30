@@ -1,6 +1,6 @@
 package com.example.helloworld;
 
-import com.example.helloworld.core.Person;
+import com.example.helloworld.core.generated.Person;
 import com.gs.fw.common.mithra.MithraManagerProvider;
 import io.dropwizard.testing.ResourceHelpers;
 import io.liftwizard.junit.extension.app.LiftwizardAppExtension;

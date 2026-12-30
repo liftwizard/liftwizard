@@ -21,7 +21,7 @@
         xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/goldmansachs/reladomo/master/reladomogen/src/main/xsd/mithraobject.xsd"
         objectType="transactional">
 
-    <PackageName>io.liftwizard.reladomo.utc.infinity.timestamp.model</PackageName>
+    <PackageName>io.liftwizard.reladomo.utc.infinity.timestamp.model.generated</PackageName>
     <ClassName>NewYorkInfinityObject</ClassName>
     <DefaultTable>NEW_YORK_INFINITY_OBJECT</DefaultTable>
 
