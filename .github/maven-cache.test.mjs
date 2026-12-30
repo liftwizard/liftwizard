@@ -153,13 +153,16 @@ test("push.yml's maven job warms up the Maven plugins of build-openrewrite-recip
 	);
 });
 
-test("no job merges pull requests with GITHUB_TOKEN, since GitHub runs no workflows for its pushes, so push.yml would never save main's Maven caches", () =>
+test("every job that merges pull requests uses AUTOMERGE_TOKEN, since GitHub commits as the token's owner and runs no workflows for pushes made with GITHUB_TOKEN", () =>
 {
 	const workflows = readdirSync(workflowsDirectory).filter((file) => file.endsWith(".yml"));
 	assert.deepEqual(
 		workflows.flatMap((workflow) =>
 			[...jobs(workflow)]
-				.filter(([, text]) => /gh pr merge/.test(text) && /secrets\.GITHUB_TOKEN|github\.token/.test(text))
+				.filter(
+					([, text]) =>
+						/gh pr merge/.test(text) && !/GH_TOKEN: \$\{\{ secrets\.AUTOMERGE_TOKEN \}\}/.test(text),
+				)
 				.map(([job]) => `${workflow} ${job}`),
 		),
 		[],
