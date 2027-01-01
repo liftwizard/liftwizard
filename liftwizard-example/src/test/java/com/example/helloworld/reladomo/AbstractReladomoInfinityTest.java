@@ -5,8 +5,8 @@ import java.sql.Timestamp;
 import java.time.Instant;
 import java.time.LocalDateTime;
 
-import com.example.helloworld.core.Person;
-import com.example.helloworld.core.PersonFinder;
+import com.example.helloworld.core.generated.Person;
+import com.example.helloworld.core.generated.PersonFinder;
 import com.example.helloworld.reladomo.PersonTable.PersonRow;
 import com.gs.fw.common.mithra.MithraManagerProvider;
 import com.gs.fw.common.mithra.finder.Operation;

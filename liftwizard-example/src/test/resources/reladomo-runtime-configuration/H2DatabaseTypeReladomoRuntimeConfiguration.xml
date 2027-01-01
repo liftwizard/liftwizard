@@ -4,6 +4,6 @@
         xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/goldmansachs/reladomo/master/reladomo/src/main/xsd/mithraruntime.xsd">
     <ConnectionManager className="com.example.helloworld.reladomo.H2DatabaseTypeConnectionManager">
         <MithraObjectConfiguration className="io.liftwizard.reladomo.simseq.ObjectSequence" cacheType="none" />
-        <MithraObjectConfiguration className="com.example.helloworld.core.Person" cacheType="partial" />
+        <MithraObjectConfiguration className="com.example.helloworld.core.generated.Person" cacheType="partial" />
     </ConnectionManager>
 </MithraRuntime>

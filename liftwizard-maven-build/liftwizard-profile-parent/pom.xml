@@ -1053,6 +1053,13 @@
                                     </formats>
                                     <excludes>
                                         <exclude>**/*.jar</exclude>
+                                        <!-- Code generators write into packages with a "generated" segment -->
+                                        <exclude>**/generated/**</exclude>
+                                        <!-- Generated into the public package of the checked-in ObjectSequence classes -->
+                                        <exclude>io/liftwizard/reladomo/simseq/ObjectSequence*Abstract*.class</exclude>
+                                        <exclude>io/liftwizard/reladomo/simseq/ObjectSequenceFinder*.class</exclude>
+                                        <exclude>io/liftwizard/reladomo/simseq/ObjectSequenceData.class</exclude>
+                                        <exclude>io/liftwizard/reladomo/simseq/ObjectSequenceData$*.class</exclude>
                                     </excludes>
                                 </configuration>
                             </execution>

@@ -20,7 +20,7 @@ import java.sql.Timestamp;
 import java.time.LocalDateTime;
 import java.util.List;
 
-import com.example.helloworld.core.PersonData;
+import com.example.helloworld.core.generated.PersonData;
 import com.gs.fw.common.mithra.MithraDataObject;
 import io.liftwizard.reladomo.test.extension.ExecuteSqlExtension;
 import io.liftwizard.reladomo.test.extension.ReladomoInitializeExtension;
@@ -52,9 +52,9 @@ class JsonTestDataParserTest
 	@Test
 	void extractsClassNameFromFilename()
 	{
-		var parser = new JsonTestDataParser("test-data/com.example.helloworld.core.Person.json");
+		var parser = new JsonTestDataParser("test-data/com.example.helloworld.core.generated.Person.json");
 
-		assertThat(parser.getClassName()).isEqualTo("com.example.helloworld.core.Person");
+		assertThat(parser.getClassName()).isEqualTo("com.example.helloworld.core.generated.Person");
 	}
 
 	@Test
@@ -76,7 +76,7 @@ class JsonTestDataParserTest
 	@Test
 	void createsDataObjects()
 	{
-		var parser = new JsonTestDataParser("test-data/com.example.helloworld.core.Person.json");
+		var parser = new JsonTestDataParser("test-data/com.example.helloworld.core.generated.Person.json");
 
 		List<MithraDataObject> dataObjects = parser.getDataObjects();
 
@@ -96,7 +96,7 @@ class JsonTestDataParserTest
 	@Test
 	void populatesDataObjectsWithCorrectValues()
 	{
-		var parser = new JsonTestDataParser("test-data/com.example.helloworld.core.Person.json");
+		var parser = new JsonTestDataParser("test-data/com.example.helloworld.core.generated.Person.json");
 		List<MithraDataObject> dataObjects = parser.getDataObjects();
 
 		assertThat(dataObjects)

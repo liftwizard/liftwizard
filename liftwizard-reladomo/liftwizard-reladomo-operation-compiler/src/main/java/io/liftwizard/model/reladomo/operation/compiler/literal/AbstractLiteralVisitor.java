@@ -19,12 +19,12 @@ package io.liftwizard.model.reladomo.operation.compiler.literal;
 import java.util.Objects;
 
 import com.gs.fw.common.mithra.finder.RelatedFinder;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.BooleanLiteralContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.CharacterLiteralContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.FloatingPointLiteralContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.IntegerLiteralContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.ParameterContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.StringLiteralContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.BooleanLiteralContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.CharacterLiteralContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.FloatingPointLiteralContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.IntegerLiteralContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.ParameterContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.StringLiteralContext;
 import io.liftwizard.model.reladomo.operation.visitor.ReladomoOperationThrowingVisitor;
 import org.antlr.v4.runtime.tree.ParseTree;
 

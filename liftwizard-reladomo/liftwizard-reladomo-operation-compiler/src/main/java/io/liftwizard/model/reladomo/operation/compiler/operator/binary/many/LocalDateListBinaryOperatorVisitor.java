@@ -24,9 +24,9 @@ import java.util.Set;
 
 import com.gs.fw.common.mithra.attribute.DateAttribute;
 import com.gs.fw.common.mithra.finder.Operation;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.OperatorInContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.OperatorNotInContext;
 import io.liftwizard.model.reladomo.operation.compiler.operator.binary.AbstractBinaryOperatorVisitor;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.OperatorInContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.OperatorNotInContext;
 import org.eclipse.collections.api.list.ImmutableList;
 
 public class LocalDateListBinaryOperatorVisitor

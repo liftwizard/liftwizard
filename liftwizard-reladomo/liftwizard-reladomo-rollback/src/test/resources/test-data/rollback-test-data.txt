@@ -1,4 +1,4 @@
-class com.example.helloworld.core.Person
+class com.example.helloworld.core.generated.Person
 id, fullName       , jobTitle   , systemFrom               , systemTo
 1 , "Alice"        , "Engineer" , "2024-01-01 00:00:00.000", "9999-12-01 23:59:00.0"
 2 , "Bob"          , "Manager"  , "2024-01-01 00:00:00.000", "2024-06-15 12:00:00.000"

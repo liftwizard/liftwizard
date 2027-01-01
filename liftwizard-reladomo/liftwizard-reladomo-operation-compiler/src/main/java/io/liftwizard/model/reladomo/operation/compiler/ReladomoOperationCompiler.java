@@ -21,10 +21,10 @@ import java.util.regex.Pattern;
 
 import com.gs.fw.common.mithra.finder.Operation;
 import com.gs.fw.common.mithra.finder.RelatedFinder;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationLexer;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.CompilationUnitContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationVisitor;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationLexer;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.CompilationUnitContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationVisitor;
 import org.antlr.v4.runtime.CharStreams;
 import org.antlr.v4.runtime.CodePointCharStream;
 import org.antlr.v4.runtime.CommonTokenStream;

@@ -3,7 +3,7 @@
         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/goldmansachs/reladomo/master/reladomo/src/main/xsd/mithraruntime.xsd">
     <ConnectionManager className="io.liftwizard.reladomo.connectionmanager.h2.memory.H2InMemoryConnectionManager">
-        <MithraObjectConfiguration className="io.liftwizard.model.reladomo.operation.compiler.model.Owner" cacheType="partial" />
-        <MithraObjectConfiguration className="io.liftwizard.model.reladomo.operation.compiler.model.Item" cacheType="partial" />
+        <MithraObjectConfiguration className="io.liftwizard.model.reladomo.operation.compiler.model.generated.Owner" cacheType="partial" />
+        <MithraObjectConfiguration className="io.liftwizard.model.reladomo.operation.compiler.model.generated.Item" cacheType="partial" />
     </ConnectionManager>
 </MithraRuntime>

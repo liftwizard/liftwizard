@@ -20,10 +20,10 @@ import java.util.Objects;
 
 import com.gs.fw.common.mithra.attribute.AsOfAttribute;
 import com.gs.fw.common.mithra.finder.Operation;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.EqualsEdgePointContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.OperatorIsNotNullContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.OperatorIsNullContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.UnaryOperatorContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.EqualsEdgePointContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.OperatorIsNotNullContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.OperatorIsNullContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.UnaryOperatorContext;
 import io.liftwizard.model.reladomo.operation.visitor.ReladomoOperationThrowingVisitor;
 
 public class AsOfUnaryOperatorVisitor

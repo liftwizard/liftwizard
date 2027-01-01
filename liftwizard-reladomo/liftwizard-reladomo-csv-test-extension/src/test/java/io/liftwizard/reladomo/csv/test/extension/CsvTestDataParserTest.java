@@ -20,8 +20,8 @@ import java.sql.Timestamp;
 import java.time.LocalDateTime;
 import java.util.List;
 
-import com.example.helloworld.core.PersonData;
-import com.example.helloworld.core.PersonFinder;
+import com.example.helloworld.core.generated.PersonData;
+import com.example.helloworld.core.generated.PersonFinder;
 import com.gs.fw.common.mithra.MithraDataObject;
 import com.gs.fw.common.mithra.attribute.Attribute;
 import io.liftwizard.reladomo.test.extension.ExecuteSqlExtension;
@@ -53,9 +53,9 @@ class CsvTestDataParserTest
 	@Test
 	void extractsClassNameFromFilename()
 	{
-		var parser = new CsvTestDataParser("test-data/com.example.helloworld.core.Person.csv");
+		var parser = new CsvTestDataParser("test-data/com.example.helloworld.core.generated.Person.csv");
 
-		assertThat(parser.getClassName()).isEqualTo("com.example.helloworld.core.Person");
+		assertThat(parser.getClassName()).isEqualTo("com.example.helloworld.core.generated.Person");
 	}
 
 	@Test
@@ -77,7 +77,7 @@ class CsvTestDataParserTest
 	@Test
 	void parsesAttributesFromHeaders()
 	{
-		var parser = new CsvTestDataParser("test-data/com.example.helloworld.core.Person.csv");
+		var parser = new CsvTestDataParser("test-data/com.example.helloworld.core.generated.Person.csv");
 
 		List<Attribute<?, ?>> attributes = parser.getAttributes();
 
@@ -93,7 +93,7 @@ class CsvTestDataParserTest
 	@Test
 	void createsDataObjects()
 	{
-		var parser = new CsvTestDataParser("test-data/com.example.helloworld.core.Person.csv");
+		var parser = new CsvTestDataParser("test-data/com.example.helloworld.core.generated.Person.csv");
 
 		List<MithraDataObject> dataObjects = parser.getDataObjects();
 
@@ -119,7 +119,7 @@ class CsvTestDataParserTest
 		expectedBob.setSystemFrom(Timestamp.valueOf(LocalDateTime.parse("2024-01-15T00:00:00.000")));
 		expectedBob.setSystemTo(Timestamp.valueOf(LocalDateTime.parse("9999-12-01T23:59:00.000")));
 
-		var parser = new CsvTestDataParser("test-data/com.example.helloworld.core.Person.csv");
+		var parser = new CsvTestDataParser("test-data/com.example.helloworld.core.generated.Person.csv");
 		List<MithraDataObject> dataObjects = parser.getDataObjects();
 
 		assertThat(dataObjects)

@@ -17,10 +17,10 @@
 package io.liftwizard.model.reladomo.operation.compiler.literal.many;
 
 import com.gs.fw.common.mithra.finder.RelatedFinder;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.IntegerListLiteralContext;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.IntegerLiteralContext;
 import io.liftwizard.model.reladomo.operation.compiler.literal.AbstractLiteralVisitor;
 import io.liftwizard.model.reladomo.operation.compiler.literal.one.IntegerLiteralVisitor;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.IntegerListLiteralContext;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.IntegerLiteralContext;
 import org.eclipse.collections.api.list.ImmutableList;
 import org.eclipse.collections.impl.list.mutable.ListAdapter;
 

@@ -22,8 +22,8 @@ import java.util.Objects;
 
 import com.gs.fw.common.mithra.attribute.AsOfAttribute;
 import com.gs.fw.common.mithra.finder.Operation;
-import io.liftwizard.model.reladomo.operation.ReladomoOperationParser.OperatorEqContext;
 import io.liftwizard.model.reladomo.operation.compiler.operator.binary.AbstractBinaryOperatorVisitor;
+import io.liftwizard.model.reladomo.operation.generated.ReladomoOperationParser.OperatorEqContext;
 
 public class TemporalRangeBinaryOperatorVisitor
 	extends AbstractBinaryOperatorVisitor
